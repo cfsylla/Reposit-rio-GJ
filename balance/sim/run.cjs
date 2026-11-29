@@ -80,6 +80,7 @@ function playFight(s, pol, rec, dt) {
   }
   fight.result = s.phase === 'defeat' || (s.phase === 'tree' && Tree.ensure(s)?.session?.kind === 'defeat') ? 'loss' : 'win';
   fight.score = [...s.score];
+  fight.ai = s.ai ? [s.ai.level ?? null, s.ai.reactive || 0, s.ai.refreshTotal || 0] : null;
   rec.fights.push(fight);
 }
 
