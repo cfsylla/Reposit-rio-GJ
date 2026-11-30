@@ -60,7 +60,7 @@ def score(m):
     v=m[f'E{lv}'];J+=((40-v)/4)**2 if v<40 else ((v-70)/4)**2 if v>70 else 0;J+=((v-55)/20)**2
   if m['Eboss']<50:J+=((50-m['Eboss'])/5)**2
   return J
-LO=[0.3,1.0,1.0,0.3];HI=[1.2,1.3,1.6,0.7]
+LO=[0.40,1.0,1.0,0.3];HI=[0.80,1.20,1.60,0.7]  # faixa em volta do jogo de hoje (k 0,54; g 1,06; W 1,05)
 def clip(x):return [min(HI[i],max(LO[i],x[i])) for i in range(4)]
 LOG='balance/calibracao/otim_log.jsonl'
 cache={}
@@ -76,7 +76,8 @@ if __name__=='__main__':
   print('hoje (mesmas seeds):',{k:round(v) for k,v in B0.items()},flush=True)
   x0=[float(v) for v in sys.argv[1].split(',')] if len(sys.argv)>1 else [0.6,1.1,1.2,0.5]
   budget=int(sys.argv[2]) if len(sys.argv)>2 else 40
-  random.seed(7);pts=[x0]+[[LO[i]+random.random()*(HI[i]-LO[i]) for i in range(4)] for _ in range(9)]
+  random.seed(7);N=9;perm=[random.sample(range(N),N) for _ in range(4)]
+  pts=[x0]+[[LO[i]+(perm[i][j]+random.random())/N*(HI[i]-LO[i]) for i in range(4)] for j in range(N)]  # hipercubo latino
   for p in pts:f(p)
   # busca local por coordenadas com passo decrescente, a partir do melhor
   step=[0.08,0.04,0.08,0.1]
