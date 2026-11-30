@@ -50,31 +50,45 @@ for r in sorted(res,key=lambda r:-r['fit'])[:12]:print(round(r['fit'],2),round(r
 top=max(res,key=lambda r:r['fit'])
 rr=evaluate([(top['cards'],rel) for rel in RELICS]);REL8=[r['relic'] for r in sorted(rr,key=lambda r:-r['fit'])[:8]]
 print('relíquias (top 8):',REL8,flush=True)
-# melhores temas distintos
-seen=set();seeds=[]
-for r in sorted(res,key=lambda r:-r['fit']):
-  t=theme.get(r['key'])
-  if t in seen:continue
-  seen.add(t);seeds.append((r,t))
-  if len(seeds)==8:break
-final=[]
-for r,t in seeds:
+# Pedido do Carlos: 2 decks COM herói e 4 SEM herói, de temas diferentes.
+def hashero(cards):return any(POOL[c].get('hero') for c in cards)
+def seeds_for(rows,n):
+  seen=set();out=[]
+  for r in sorted(rows,key=lambda r:-r['fit']):
+    t=theme.get(r['key'],'?')
+    if t in seen:continue
+    seen.add(t);out.append((r,t))
+    if len(out)==n:break
+  return out
+def climb(r,t,allow_hero):
   cur=dict(r)
   for it in range(16):
     c=list(cur['cards']);rel=cur['relic']
     if it%4==3:rel=rnd.choice([x for x in REL8 if x!=rel])
     else:
-      i=rnd.randrange(5);shared=[x for x in POOL if x not in c and len(set(POOL[x]['traits'])&set().union(*[POOL[y]['traits'] for y in c]))>=2]
-      c[i]=rnd.choice(shared or [x for x in POOL if x not in c])
+      i=rnd.randrange(5);ok=[x for x in POOL if x not in c and (allow_hero or not POOL[x].get('hero'))]
+      shared=[x for x in ok if len(set(POOL[x]['traits'])&set().union(*[POOL[y]['traits'] for y in c]))>=2]
+      c[i]=rnd.choice(shared or ok)
     nb=evaluate([(c,rel)])[0]
-    if nb['fit']>cur['fit']:cur=nb
-  cur['tema']=t;final.append(cur);print('tema',t,round(cur['fit'],2),round(cur['win']),cur['cards'],cur['relic'],flush=True)
-final=sorted(final,key=lambda r:-r['fit'])[:6]
-# comparação pedida pelo Carlos: os 2 melhores decks SEM carta de herói
-noh=[r for r in sorted(cache.values(),key=lambda r:-r['fit']) if not any(POOL[c].get('hero') for c in r['cards'])][:2]
-for r in noh:
-  if r['key'] not in {f['key'] for f in final}:r=dict(r);r['tema']='sem herói';final.append(r)
-out={'note':'6 decks custom (busca no simulador, 30/11). counts = 4 cópias de cada.','decks':[]}
+    if nb['fit']>cur['fit'] and (allow_hero or not hashero(nb['cards'])):cur=nb
+  cur=dict(cur);cur['tema']=t;print('tema',t,'herói' if allow_hero else 'sem herói',round(cur['fit'],2),round(cur['win']),cur['cards'],cur['relic'],flush=True);return cur
+# decks sem herói: candidatos sem herói, tirando os heróis dos candidatos por facção quando preciso
+nores=[r for r in res if not hashero(r['cards'])]
+for r in [r for r in res if hashero(r['cards']) and theme.get(r['key'])!='heróis']:
+  c=[x for x in r['cards'] if not POOL[x].get('hero')];t=theme.get(r['key'])
+  while len(c)<5:c.append(rnd.choice([x for x in POOL if x not in c and not POOL[x].get('hero') and t in POOL[x]['traits']] or [x for x in POOL if x not in c and not POOL[x].get('hero')]))
+  nr=evaluate([(c,r['relic'])])[0];theme[nr['key']]=t;nores.append(nr)
+H=[climb(r,t,True) for r,t in seeds_for([r for r in res if hashero(r['cards'])],4)]
+N=[climb(r,t,False) for r,t in seeds_for(nores,7)]
+def pick(rows,n):
+  seen=set();out=[]
+  for r in sorted(rows,key=lambda r:-r['fit']):
+    if r['tema'] in seen:continue
+    seen.add(r['tema']);out.append(r)
+    if len(out)==n:break
+  return out
+final=pick([r for r in H if hashero(r['cards'])],2)+pick(N,4)
+out={'note':'6 decks custom (busca no simulador, 30/11): 2 com herói e 4 sem. counts = 4 cópias de cada.','decks':[]}
 for i,r in enumerate(final):
   cost=sum(4*PRICE[POOL[c]['rarity']] for c in r['cards'])
   out['decks'].append({'id':f'custom{i+1}','tema':r['tema'],'counts':{c:4 for c in r['cards']},'startRelic':r['relic'],'fit':r['fit'],'win_nivel6':r['win'],'custo_diamantes':cost,'herois':sum(1 for c in r['cards'] if POOL[c].get('hero'))})
