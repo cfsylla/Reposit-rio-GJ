@@ -1,47 +1,57 @@
-# Camadas 1 a 45
+# Camadas 1 a 45: fator do mapa e fator do node
 
-Camada 1 - mapa 1: batalha simples
-Camada 2 - mapa 1: upgrade/evento/recrutamento
-Camada 3 - mapa 1: batalha simples
-Camada 4 - mapa 1: loja/evento/relic
-Camada 5 - mapa 1: ordem Blackfang/ordem Dawncrest/raid
-Camada 6 - mapa 1: batalha simples/elite
-Camada 7 - mapa 1: loja/upgrade/relic
-Camada 8 - mapa 1: batalha simples/elite
-Camada 9 - mapa 1: upgrade/evento/recrutamento
-Camada 10 - mapa 1: ordem Blackfang/ordem Dawncrest/raid
-Camada 11 - mapa 1: batalha simples/elite
-Camada 12 - mapa 1: loja/evento/relic
-Camada 13 - mapa 1: batalha simples/elite
-Camada 14 - mapa 1: loja/upgrade/relic
-Camada 15 - mapa 1: boss
-Camada 16 - mapa 2: batalha simples
-Camada 17 - mapa 2: batalha simples
-Camada 18 - mapa 2: loja/upgrade/evento/recrutamento
-Camada 19 - mapa 2: ordem Blackfang/ordem Dawncrest/raid
-Camada 20 - mapa 2: loja/upgrade/evento/relic
-Camada 21 - mapa 2: batalha simples/elite
-Camada 22 - mapa 2: batalha simples/elite
-Camada 23 - mapa 2: upgrade/evento/relic/recrutamento
-Camada 24 - mapa 2: batalha simples/elite
-Camada 25 - mapa 2: loja/upgrade/evento/recrutamento
-Camada 26 - mapa 2: batalha simples/elite/ordem Blackfang/ordem Dawncrest/raid
-Camada 27 - mapa 2: loja/upgrade/evento/relic
-Camada 28 - mapa 2: batalha simples/elite
-Camada 29 - mapa 2: upgrade/evento/relic/recrutamento
-Camada 30 - mapa 2: boss
-Camada 31 - mapa 3: batalha simples
-Camada 32 - mapa 3: loja/upgrade/evento/relic/recrutamento
-Camada 33 - mapa 3: batalha simples
-Camada 34 - mapa 3: batalha simples/elite
-Camada 35 - mapa 3: loja/upgrade/evento/relic/recrutamento
-Camada 36 - mapa 3: batalha simples/elite/ordem Blackfang/ordem Dawncrest/raid
-Camada 37 - mapa 3: loja/upgrade/evento/relic/recrutamento
-Camada 38 - mapa 3: batalha simples/elite
-Camada 39 - mapa 3: batalha simples/elite
-Camada 40 - mapa 3: loja/upgrade/evento/relic/recrutamento
-Camada 41 - mapa 3: batalha simples/elite
-Camada 42 - mapa 3: batalha simples/elite/ordem Blackfang/ordem Dawncrest/raid
-Camada 43 - mapa 3: loja/upgrade/evento/relic/recrutamento
-Camada 44 - mapa 3: loja/upgrade/evento/relic/recrutamento
-Camada 45 - mapa 3: boss
+| Camada | Mapa | Opções | Fator do mapa | Fator do node |
+|---|---|---|---|---|
+| 1 | 1 | batalha simples | 1 | batalha simples: 1 (entrada) |
+| 2 | 1 | upgrade/evento/recrutamento | 1 | — |
+| 3 | 1 | batalha simples | 1 | batalha simples: 1 (entrada) |
+| 4 | 1 | loja/evento/relic | 1 | — |
+| 5 | 1 | ordem Blackfang/ordem Dawncrest/raid | 1 | ordens: 1,122; raid: 1,3 |
+| 6 | 1 | batalha simples/elite | 1 | batalha simples/elite: 1 |
+| 7 | 1 | loja/upgrade/relic | 1 | — |
+| 8 | 1 | batalha simples/elite | 1 | batalha simples/elite: 1 |
+| 9 | 1 | upgrade/evento/recrutamento | 1 | — |
+| 10 | 1 | ordem Blackfang/ordem Dawncrest/raid | 1 | ordens: 1,122; raid: 1,3 |
+| 11 | 1 | batalha simples/elite | 1 | batalha simples/elite: 1 |
+| 12 | 1 | loja/evento/relic | 1 | — |
+| 13 | 1 | batalha simples/elite | 1 | batalha simples/elite: 1 |
+| 14 | 1 | loja/upgrade/relic | 1 | — |
+| 15 | 1 | boss | 1 | boss: 1,022 |
+| 16 | 2 | batalha simples | 1,16 | batalha simples: 1,118 (entrada) |
+| 17 | 2 | batalha simples | 1,16 | batalha simples: 1,118 (entrada) |
+| 18 | 2 | loja/upgrade/evento/recrutamento | 1,16 | — |
+| 19 | 2 | ordem Blackfang/ordem Dawncrest/raid | 1,16 | ordens: 1,12; raid: 1,37 |
+| 20 | 2 | loja/upgrade/evento/relic | 1,16 | — |
+| 21 | 2 | batalha simples/elite | 1,16 | batalha simples/elite: 1 |
+| 22 | 2 | batalha simples/elite | 1,16 | batalha simples/elite: 1 |
+| 23 | 2 | upgrade/evento/relic/recrutamento | 1,16 | — |
+| 24 | 2 | batalha simples/elite | 1,16 | batalha simples/elite: 1 |
+| 25 | 2 | loja/upgrade/evento/recrutamento | 1,16 | — |
+| 26 | 2 | batalha simples/elite/ordem Blackfang/ordem Dawncrest/raid | 1,16 | batalha simples/elite: 1; ordens: 1,12; raid: 1,37 |
+| 27 | 2 | loja/upgrade/evento/relic | 1,16 | — |
+| 28 | 2 | batalha simples/elite | 1,16 | batalha simples/elite: 1 |
+| 29 | 2 | upgrade/evento/relic/recrutamento | 1,16 | — |
+| 30 | 2 | boss | 1,16 | boss: 1,071 |
+| 31 | 3 | batalha simples | 1,235 | batalha simples: 1,24 (entrada) |
+| 32 | 3 | loja/upgrade/evento/relic/recrutamento | 1,235 | — |
+| 33 | 3 | batalha simples | 1,235 | batalha simples: 1,24 (entrada) |
+| 34 | 3 | batalha simples/elite | 1,235 | batalha simples/elite: 1 |
+| 35 | 3 | loja/upgrade/evento/relic/recrutamento | 1,235 | — |
+| 36 | 3 | batalha simples/elite/ordem Blackfang/ordem Dawncrest/raid | 1,235 | batalha simples/elite: 1; ordens: 1,2; raid: 1,46 |
+| 37 | 3 | loja/upgrade/evento/relic/recrutamento | 1,235 | — |
+| 38 | 3 | batalha simples/elite | 1,235 | batalha simples/elite: 1 |
+| 39 | 3 | batalha simples/elite | 1,235 | batalha simples/elite: 1 |
+| 40 | 3 | loja/upgrade/evento/relic/recrutamento | 1,235 | — |
+| 41 | 3 | batalha simples/elite | 1,235 | batalha simples/elite: 1 |
+| 42 | 3 | batalha simples/elite/ordem Blackfang/ordem Dawncrest/raid | 1,235 | batalha simples/elite: 1; ordens: 1,2; raid: 1,46 |
+| 43 | 3 | loja/upgrade/evento/relic/recrutamento | 1,235 | — |
+| 44 | 3 | loja/upgrade/evento/relic/recrutamento | 1,235 | — |
+| 45 | 3 | boss | 1,235 | boss: 1,2 |
+
+**Como os fatores se combinam:** força do inimigo (vida e ataque) = fator do mapa × fator do node × fator de etapa.
+
+- **Fator de etapa:** 0,80 na 1ª luta do mapa, +0,02 por luta, até 0,96 a partir da 9ª luta. Vale para todos os tipos, menos a raid.
+- **Entrada:** as 2 primeiras lutas de cada mapa (batalha simples ou elite). No mapa 1 o fator de entrada é 1.
+- **Raid:** usa escala própria. Além do fator do mapa × fator da raid, tem vida extra de 1,25 nos mapas 2 e 3.
+- **Elite:** não tem fator próprio. Usa o mesmo da batalha simples; é mais forte pelo deck (níveis e relíquias).
+- **Boss:** além do fator da tabela, cada boss tem um ajuste próprio.
