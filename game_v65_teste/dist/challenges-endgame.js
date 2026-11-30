@@ -24,7 +24,7 @@ for(const c of NEW)if(!CH.BY[c.id]){CH.LIST.push(c);CH.BY[c.id]=c;}
 const active=(s,id)=>CH.active(s,id);
 /* scaleLevel: só para medição (simulador); quando definido, substitui a contagem de desafios ativos. */
 const count=s=>(s&&!s.training&&!s.tutorialReplay&&Array.isArray(s.challenges))?(TUNE.scaleLevel??s.challenges.length):0;
-const scaleOf=s=>1+(TUNE.globalScale||0)*count(s);
+/* teste (30/11): TUNE.globalCap limita quantos desafios contam na escala geral (vazio = sem teto, como hoje) */const scaleOf=s=>1+(TUNE.globalScale||0)*Math.min(count(s),TUNE.globalCap??Infinity);
 const rand=(s,salt)=>G.rng(((s.seed>>>0)^Math.imul(salt>>>0,0x9e3779b1))>>>0)();
 
 /* 1) Escala geral: inimigos fora de raid (comum, elite, ordem, evento, boss de mapa, forma 1 do True Boss). */

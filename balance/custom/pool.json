@@ -1,0 +1,1000 @@
+{
+ "pool": [
+  {
+   "id": "warrior",
+   "rarity": 0,
+   "traits": [
+    "Dawnward Order",
+    "Devastator",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "lancer",
+   "rarity": 0,
+   "traits": [
+    "Dawnward Order",
+    "Demolisher",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "bastion",
+   "rarity": 0,
+   "traits": [
+    "Dawnward Order",
+    "Sentinel",
+    "Protector"
+   ]
+  },
+  {
+   "id": "shinobi",
+   "rarity": 1,
+   "traits": [
+    "Legends of the East",
+    "Predator",
+    "Audacious"
+   ]
+  },
+  {
+   "id": "kinoichi",
+   "rarity": 1,
+   "traits": [
+    "Legends of the East",
+    "Demolisher",
+    "Ruthless"
+   ]
+  },
+  {
+   "id": "samurai",
+   "rarity": 1,
+   "traits": [
+    "Legends of the East",
+    "Devastator",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "omnamusha",
+   "rarity": 1,
+   "traits": [
+    "Legends of the East",
+    "Predator",
+    "Audacious"
+   ]
+  },
+  {
+   "id": "ronin",
+   "rarity": 1,
+   "traits": [
+    "Legends of the East",
+    "Predator",
+    "Audacious"
+   ]
+  },
+  {
+   "id": "fighter",
+   "rarity": 0,
+   "traits": [
+    "Legends of the East",
+    "Unyielding",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "martial_artist",
+   "rarity": 2,
+   "traits": [
+    "Legends of the East",
+    "Demolisher",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "shaolin",
+   "rarity": 2,
+   "traits": [
+    "Legends of the East",
+    "Sentinel",
+    "Patient"
+   ]
+  },
+  {
+   "id": "cowboy",
+   "rarity": 0,
+   "traits": [
+    "Wild West",
+    "Predator",
+    "Ruthless"
+   ]
+  },
+  {
+   "id": "gunner",
+   "rarity": 0,
+   "traits": [
+    "Wild West",
+    "Predator",
+    "Audacious"
+   ]
+  },
+  {
+   "id": "miner",
+   "rarity": 0,
+   "traits": [
+    "Wild West",
+    "Demolisher",
+    "Patient"
+   ]
+  },
+  {
+   "id": "pirate_captain",
+   "rarity": 2,
+   "traits": [
+    "Seasalt Crew",
+    "Unyielding",
+    "Protector"
+   ]
+  },
+  {
+   "id": "pirate",
+   "rarity": 0,
+   "traits": [
+    "Seasalt Crew",
+    "Trailblazer",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "cannoneer",
+   "rarity": 3,
+   "traits": [
+    "Seasalt Crew",
+    "Demolisher",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "ranger",
+   "rarity": 2,
+   "traits": [
+    "Verdant Covenant",
+    "Lookout",
+    "Patient"
+   ]
+  },
+  {
+   "id": "archer",
+   "rarity": 3,
+   "traits": [
+    "Verdant Covenant",
+    "Lookout",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "crossbowman",
+   "rarity": 1,
+   "traits": [
+    "Verdant Covenant",
+    "Predator",
+    "Ruthless"
+   ]
+  },
+  {
+   "id": "mage",
+   "rarity": 1,
+   "traits": [
+    "Arcane",
+    "Demolisher",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "sorceress",
+   "rarity": 0,
+   "traits": [
+    "Arcane",
+    "Devastator",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "sage",
+   "rarity": 3,
+   "traits": [
+    "Arcane",
+    "Unyielding",
+    "Protector"
+   ]
+  },
+  {
+   "id": "priestess",
+   "rarity": 0,
+   "traits": [
+    "Arcane",
+    "Unyielding",
+    "Patient"
+   ]
+  },
+  {
+   "id": "gladiator",
+   "rarity": 0,
+   "traits": [
+    "Dawnward Order",
+    "Sentinel",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "swordsman",
+   "rarity": 1,
+   "traits": [
+    "Dawnward Order",
+    "Devastator",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "musketeer",
+   "rarity": 1,
+   "traits": [
+    "Dawnward Order",
+    "Lookout",
+    "Ruthless"
+   ]
+  },
+  {
+   "id": "cavalier",
+   "rarity": 0,
+   "traits": [
+    "Dawnward Order",
+    "Trailblazer",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "duelist",
+   "rarity": 1,
+   "traits": [
+    "Dawnward Order",
+    "Predator",
+    "Audacious"
+   ]
+  },
+  {
+   "id": "sheriff",
+   "rarity": 1,
+   "traits": [
+    "Wild West",
+    "Trailblazer",
+    "Ruthless"
+   ]
+  },
+  {
+   "id": "shackled_pirate",
+   "rarity": 0,
+   "traits": [
+    "Seasalt Crew",
+    "Unyielding",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "pirate_admiral",
+   "rarity": 3,
+   "traits": [
+    "Seasalt Crew",
+    "Sentinel",
+    "Patient"
+   ]
+  },
+  {
+   "id": "bear_druid",
+   "rarity": 2,
+   "traits": [
+    "Verdant Covenant",
+    "Sentinel",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "eagle_druid",
+   "rarity": 2,
+   "traits": [
+    "Verdant Covenant",
+    "Trailblazer",
+    "Audacious"
+   ]
+  },
+  {
+   "id": "bard",
+   "rarity": 1,
+   "traits": [
+    "Arcane",
+    "Unyielding",
+    "Patient"
+   ]
+  },
+  {
+   "id": "viking",
+   "rarity": 0,
+   "traits": [
+    "Frostborn Clans",
+    "Devastator",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "glutton",
+   "rarity": 0,
+   "traits": [
+    "Frostborn Clans",
+    "Unyielding",
+    "Patient"
+   ]
+  },
+  {
+   "id": "shieldmaiden",
+   "rarity": 1,
+   "traits": [
+    "Frostborn Clans",
+    "Sentinel",
+    "Protector"
+   ]
+  },
+  {
+   "id": "berserker",
+   "rarity": 0,
+   "traits": [
+    "Frostborn Clans",
+    "Devastator",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "huntress",
+   "rarity": 1,
+   "traits": [
+    "Frostborn Clans",
+    "Predator",
+    "Ruthless"
+   ]
+  },
+  {
+   "id": "shaman",
+   "rarity": 2,
+   "traits": [
+    "Frostborn Clans",
+    "Unyielding",
+    "Patient"
+   ]
+  },
+  {
+   "id": "goblin_spearman",
+   "rarity": 0,
+   "traits": [
+    "Goblin",
+    "Trailblazer",
+    "Ruthless"
+   ]
+  },
+  {
+   "id": "goblin_archer",
+   "rarity": 1,
+   "traits": [
+    "Goblin",
+    "Lookout",
+    "Ruthless"
+   ]
+  },
+  {
+   "id": "goblin_rider",
+   "rarity": 1,
+   "traits": [
+    "Goblin",
+    "Trailblazer",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "goblin_brute",
+   "rarity": 1,
+   "traits": [
+    "Goblin",
+    "Unyielding",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "goblin_bomber",
+   "rarity": 2,
+   "traits": [
+    "Goblin",
+    "Demolisher",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "goblin_king",
+   "rarity": 3,
+   "traits": [
+    "Goblin",
+    "Unyielding",
+    "Protector"
+   ]
+  },
+  {
+   "id": "orc_warrior",
+   "rarity": 1,
+   "traits": [
+    "Orc",
+    "Sentinel",
+    "Protector"
+   ]
+  },
+  {
+   "id": "orc_berserker",
+   "rarity": 1,
+   "traits": [
+    "Orc",
+    "Devastator",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "orc_fighter",
+   "rarity": 1,
+   "traits": [
+    "Orc",
+    "Devastator",
+    "Ruthless"
+   ]
+  },
+  {
+   "id": "dark_elf_noble",
+   "rarity": 2,
+   "traits": [
+    "Dark Elf",
+    "Predator",
+    "Audacious"
+   ]
+  },
+  {
+   "id": "dark_elf_archer",
+   "rarity": 1,
+   "traits": [
+    "Dark Elf",
+    "Lookout",
+    "Ruthless"
+   ]
+  },
+  {
+   "id": "dark_elf_warrior",
+   "rarity": 0,
+   "traits": [
+    "Dark Elf",
+    "Sentinel",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "dark_elf_mage",
+   "rarity": 1,
+   "traits": [
+    "Dark Elf",
+    "Devastator",
+    "Patient"
+   ]
+  },
+  {
+   "id": "blackfang_guardian",
+   "rarity": 2,
+   "traits": [
+    "Dark Elf",
+    "Sentinel",
+    "Protector"
+   ]
+  },
+  {
+   "id": "cave_troll",
+   "rarity": 0,
+   "traits": [
+    "Troll",
+    "Unyielding",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "snow_troll",
+   "rarity": 2,
+   "traits": [
+    "Troll",
+    "Unyielding",
+    "Protector"
+   ]
+  },
+  {
+   "id": "troll",
+   "rarity": 2,
+   "traits": [
+    "Troll",
+    "Sentinel",
+    "Patient"
+   ]
+  },
+  {
+   "id": "mountain_troll",
+   "rarity": 0,
+   "traits": [
+    "Troll",
+    "Devastator",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "feline_swordsman",
+   "rarity": 0,
+   "traits": [
+    "Meowri",
+    "Devastator",
+    "Fearless"
+   ]
+  },
+  {
+   "id": "feline_rogue",
+   "rarity": 1,
+   "traits": [
+    "Meowri",
+    "Predator",
+    "Audacious"
+   ]
+  },
+  {
+   "id": "feline_arcanist",
+   "rarity": 2,
+   "traits": [
+    "Meowri",
+    "Unyielding",
+    "Patient"
+   ]
+  },
+  {
+   "id": "feline_drummer",
+   "rarity": 2,
+   "traits": [
+    "Meowri",
+    "Unyielding",
+    "Patient"
+   ]
+  },
+  {
+   "id": "feline_fighter",
+   "rarity": 1,
+   "traits": [
+    "Meowri",
+    "Trailblazer",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "centaur_crossbow",
+   "rarity": 2,
+   "traits": [
+    "Centaur",
+    "Lookout",
+    "Audacious"
+   ]
+  },
+  {
+   "id": "centaur_lancer",
+   "rarity": 2,
+   "traits": [
+    "Centaur",
+    "Trailblazer",
+    "Protector"
+   ]
+  },
+  {
+   "id": "centaur_swordsman",
+   "rarity": 0,
+   "traits": [
+    "Centaur",
+    "Devastator",
+    "Audacious"
+   ]
+  },
+  {
+   "id": "flower_fairy",
+   "rarity": 0,
+   "traits": [
+    "Fairy",
+    "Trailblazer",
+    "Patient"
+   ]
+  },
+  {
+   "id": "elf_noble",
+   "rarity": 2,
+   "traits": [
+    "High Elf",
+    "Predator",
+    "Ruthless"
+   ]
+  },
+  {
+   "id": "elf_guardian",
+   "rarity": 1,
+   "traits": [
+    "High Elf",
+    "Sentinel",
+    "Protector"
+   ]
+  },
+  {
+   "id": "elf_archer",
+   "rarity": 1,
+   "traits": [
+    "High Elf",
+    "Lookout",
+    "Patient"
+   ]
+  },
+  {
+   "id": "elf_halberdier",
+   "rarity": 1,
+   "traits": [
+    "High Elf",
+    "Devastator",
+    "Impulsive"
+   ]
+  },
+  {
+   "id": "elf_harpist",
+   "rarity": 1,
+   "traits": [
+    "High Elf",
+    "Unyielding",
+    "Patient"
+   ]
+  },
+  {
+   "id": "woodland_predator",
+   "rarity": 1,
+   "traits": [
+    "Forest Elf",
+    "Predator",
+    "Ruthless"
+   ]
+  },
+  {
+   "id": "woodland_lancer",
+   "rarity": 0,
+   "traits": [
+    "Forest Elf",
+    "Sentinel",
+    "Protector"
+   ]
+  },
+  {
+   "id": "woodland_scout",
+   "rarity": 1,
+   "traits": [
+    "Forest Elf",
+    "Lookout",
+    "Audacious"
+   ]
+  },
+  {
+   "id": "woodland_flailer",
+   "rarity": 1,
+   "traits": [
+    "Forest Elf",
+    "Devastator",
+    "Fearless"
+   ]
+  }
+ ],
+ "relics": [
+  {
+   "id": "banner",
+   "name": "Estandarte antigo",
+   "rarity": 1,
+   "price": 35,
+   "category": "offense"
+  },
+  {
+   "id": "heart",
+   "name": "Pedra vital",
+   "rarity": 1,
+   "price": 35,
+   "category": "defense"
+  },
+  {
+   "id": "scope",
+   "name": "Luneta do atirador",
+   "rarity": 0,
+   "price": 30,
+   "category": "synergy"
+  },
+  {
+   "id": "tome",
+   "name": "Tomo das estrelas",
+   "rarity": 2,
+   "price": 35,
+   "category": "synergy"
+  },
+  {
+   "id": "boots",
+   "name": "Botas do vento",
+   "rarity": 1,
+   "price": 30,
+   "category": "synergy"
+  },
+  {
+   "id": "shield",
+   "name": "Selo de proteção",
+   "rarity": 0,
+   "price": 30,
+   "category": "synergy"
+  },
+  {
+   "id": "precision",
+   "name": "Medalhão da precisão",
+   "rarity": 0,
+   "price": 30,
+   "category": "offense"
+  },
+  {
+   "id": "hourglass",
+   "name": "Ampulheta de combate",
+   "rarity": 3,
+   "price": 40,
+   "category": "rhythm"
+  },
+  {
+   "id": "recovery",
+   "name": "Broche da recuperação",
+   "rarity": 2,
+   "price": 40,
+   "category": "defense"
+  },
+  {
+   "id": "merchant",
+   "name": "Moeda do mercador",
+   "rarity": 1,
+   "price": 35,
+   "category": "economy"
+  },
+  {
+   "id": "quickstart",
+   "name": "Arranque rápido",
+   "rarity": 1,
+   "price": 30,
+   "category": "rhythm"
+  },
+  {
+   "id": "spark",
+   "name": "Centelha eterna",
+   "rarity": 3,
+   "price": 40,
+   "category": "rhythm"
+  },
+  {
+   "id": "luckycharm",
+   "name": "Amuleto da sorte",
+   "rarity": 0,
+   "price": 30,
+   "category": "economy"
+  },
+  {
+   "id": "plating",
+   "name": "Placas reforçadas",
+   "rarity": 0,
+   "price": 30,
+   "category": "defense"
+  },
+  {
+   "id": "laststand",
+   "name": "Última resistência",
+   "rarity": 3,
+   "price": 40,
+   "category": "defense"
+  },
+  {
+   "id": "repulsion",
+   "name": "Selo de repulsão",
+   "rarity": 2,
+   "price": 35,
+   "category": "defense"
+  },
+  {
+   "id": "fang",
+   "name": "Presa vampírica",
+   "rarity": 2,
+   "price": 35,
+   "category": "defense"
+  },
+  {
+   "id": "execution",
+   "name": "Marca do executor",
+   "rarity": 0,
+   "price": 30,
+   "category": "offense"
+  },
+  {
+   "id": "ember",
+   "name": "Brasa vingativa",
+   "rarity": 2,
+   "price": 35,
+   "category": "offense"
+  },
+  {
+   "id": "bell",
+   "name": "Sino de abertura",
+   "rarity": 0,
+   "price": 30,
+   "category": "rhythm"
+  },
+  {
+   "id": "captain_standard",
+   "name": "Estandarte do capitão",
+   "rarity": 1,
+   "price": 35,
+   "category": "deck"
+  },
+  {
+   "id": "profane_idol",
+   "name": "Ídolo profano",
+   "rarity": 1,
+   "price": 35,
+   "category": "deck"
+  },
+  {
+   "id": "colossal_heart",
+   "name": "Coração colossal",
+   "rarity": 2,
+   "price": 40,
+   "category": "defense"
+  },
+  {
+   "id": "dormant_sword",
+   "name": "Espada adormecida",
+   "rarity": 0,
+   "price": 30,
+   "category": "offense"
+  },
+  {
+   "id": "travelers_mirror",
+   "name": "Espelho dos viajantes",
+   "rarity": 2,
+   "price": 40,
+   "category": "deck"
+  },
+  {
+   "id": "sling",
+   "name": "Funda de cerco",
+   "rarity": 3,
+   "price": 40,
+   "category": "offense"
+  },
+  {
+   "id": "contract",
+   "name": "Contrato do mercenário",
+   "rarity": 1,
+   "price": 35,
+   "category": "economy"
+  },
+  {
+   "id": "grimoire",
+   "name": "Grimório do aprendiz",
+   "rarity": 2,
+   "price": 40,
+   "category": "economy"
+  },
+  {
+   "id": "echo",
+   "name": "Eco arcano",
+   "rarity": 3,
+   "price": 40,
+   "category": "rhythm"
+  },
+  {
+   "id": "chain",
+   "name": "Corrente de comando",
+   "rarity": 2,
+   "price": 40,
+   "category": "rhythm"
+  },
+  {
+   "id": "compass",
+   "name": "Bússola do saqueador",
+   "rarity": 0,
+   "price": 30,
+   "category": "deck"
+  },
+  {
+   "id": "houses",
+   "name": "Brasão das casas",
+   "rarity": 2,
+   "price": 40,
+   "category": "synergy"
+  },
+  {
+   "id": "honor",
+   "name": "Código de honra",
+   "rarity": 1,
+   "price": 35,
+   "category": "synergy"
+  },
+  {
+   "id": "talents",
+   "name": "Forja dos talentos",
+   "rarity": 1,
+   "price": 35,
+   "category": "synergy"
+  },
+  {
+   "id": "devastator",
+   "name": "Martelo do devastador",
+   "rarity": 1,
+   "price": 35,
+   "category": "synergy"
+  },
+  {
+   "id": "warcry",
+   "name": "Grito de guerra",
+   "rarity": 1,
+   "price": 35,
+   "category": "synergy"
+  },
+  {
+   "id": "ironroot",
+   "name": "Raiz de ferro",
+   "rarity": 1,
+   "price": 35,
+   "category": "synergy"
+  },
+  {
+   "id": "patience",
+   "name": "Ampulheta da paciência",
+   "rarity": 0,
+   "price": 30,
+   "category": "synergy"
+  },
+  {
+   "id": "aegis",
+   "name": "Égide do guardião",
+   "rarity": 2,
+   "price": 40,
+   "category": "synergy"
+  },
+  {
+   "id": "lone",
+   "name": "Bandeira solitária",
+   "rarity": 0,
+   "price": 30,
+   "category": "synergy"
+  },
+  {
+   "id": "amplifier",
+   "name": "Amuleto amplificador",
+   "rarity": 1,
+   "price": 35,
+   "category": "synergy"
+  },
+  {
+   "id": "horde",
+   "name": "Totem da horda",
+   "rarity": 2,
+   "price": 40,
+   "category": "synergy"
+  },
+  {
+   "id": "dawn",
+   "name": "Bênção da aurora",
+   "rarity": 2,
+   "price": 40,
+   "category": "synergy"
+  }
+ ]
+}
