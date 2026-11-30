@@ -42,8 +42,8 @@ for fn in glob.glob(O+'e15_ref/*.jsonl'):
 trees=sorted({n for n,_ in ref});P={key:fit(v) for key,v in ref.items() if len(v)>=20}
 gain=[]
 for n in trees:
-  d=[P[(n,k)]-P[(20,k)] for k in range(1,28) if (n,k) in P and (20,k) in P]
-  gain.append(round(math.exp(sum(d)/len(d)),4))
+  d=sorted(P[(n,k)]-P[(20,k)] for k in range(1,28) if (n,k) in P and (20,k) in P and not math.isnan(P[(n,k)]) and not math.isnan(P[(20,k)]))
+  gain.append(round(math.exp(float(np.median(d))),4))  # mediana: robusta às células ruidosas das árvores grandes
 curve={n:[round(math.exp(P[(n,k)]),3) if (n,k) in P else None for k in range(1,28)] for n in trees}
 json.dump({'f50':F,'tree':{'nodes':trees,'gain':gain},'curve':curve},open('balance/calibracao/modelo_dados.json','w'),indent=1)
 print('árvore',dict(zip(trees,gain)))
