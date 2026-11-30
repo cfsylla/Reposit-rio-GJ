@@ -7,7 +7,7 @@ OUT='balance/out/otim';os.makedirs(OUT,exist_ok=True)
 DATA=json.load(open('balance/calibracao/modelo_dados.json'))
 DECKS=sorted({l.split()[2] for l in open('balance/out/endgame/e13_m3_jobs.txt')})
 BASE=[('B1n0',1,'nodes0'),('B1n5',1,'nodes5'),('B2n10',2,'nodes10'),('B3n15',3,'nodes15')]
-BSEEDS='1-6';ESEEDS='1-4';LEVELS=[1,4,7,10,13,16]
+BSEEDS='1-8';ESEEDS='1-6';LEVELS=[1,4,7,10,13,16]
 EJOBS={}
 for l in open('balance/out/endgame/e9_jobs.txt'):
   p=l.split();lv=int(p[0][4:])
@@ -47,10 +47,10 @@ def metrics(d):
 # referência de hoje com as mesmas seeds
 def baseline():
   def sel(pat,seeds):return [r for r in load(pat) if r['seed'] in seeds]
-  b={'B1n0':w(sel('balance/out/endgame/e13_ref/B1iaoffn0_*',range(1,7))),'B1n5':w(sel('balance/out/endgame/e13_ref/B1iaoffn5_*',range(1,7))),
-     'B2n10':w(sel('balance/out/endgame/e11_ref/B2hojen10_*',range(1,7))),'B3n15':w(sel('balance/out/endgame/e11_ref/B3hojen15_*',range(1,7)))}
+  b={'B1n0':w(sel('balance/out/endgame/e13_ref/B1iaoffn0_*',range(1,9))),'B1n5':w(sel('balance/out/endgame/e13_ref/B1iaoffn5_*',range(1,9))),
+     'B2n10':w(sel('balance/out/endgame/e11_ref/B2hojen10_*',range(1,9))),'B3n15':w(sel('balance/out/endgame/e11_ref/B3hojen15_*',range(1,9)))}
   E=[]
-  for lv in LEVELS:R_=sel(f'balance/out/endgame/e9_ref/A63N{lv:02d}_*',range(1,5));b[f'E{lv}']=w(R_);E+=R_
+  for lv in LEVELS:R_=sel(f'balance/out/endgame/e9_ref/A63N{lv:02d}_*',range(1,7));b[f'E{lv}']=w(R_);E+=R_
   b['Emedia']=w(E);b['Eboss']=bossshare(E);return b
 B0=baseline()
 def score(m):
