@@ -85,3 +85,8 @@ Hoje são mais de 15 números soltos (3 fatores de mapa, 12 barreiras, a etapa),
 1. Aprovar a ideia do modelo (seções 1 e 2).
 2. Faixa aceitável de **α**. Sugestão: 0,3 a 0,7 (o inimigo acompanha entre 30% e 70% do ganho da árvore).
 3. Se o jogo base de hoje deve ser preservado como restrição (recomendado, porque já foi aprovado).
+
+## 8. Decisões do Carlos (30/11)
+- Modelo aprovado.
+- **α entre 0,3 e 0,7.**
+- **Jogo base de hoje preservado como restrição** do otimizador.
