@@ -1,4 +1,5 @@
 # Monta 6 decks custom fortes (regras do jogo: 20 cartas, até 4 cópias, relíquia permanente qualquer).
+# Inclui as 17 cartas de herói (ultra raras, custo 4), compráveis como qualquer carta.
 # Aptidão: run de endgame no nível 6 (árvore cap300), na configuração em teste (variante passada em argv[1]); nota = lutas vencidas por run (média), seeds 1-16.
 # 1) candidatos por trait (5 personagens × 4 cópias); 2) relíquias testadas no melhor; 3) busca local (troca de personagem / relíquia) nos 8 melhores temas.
 import json,os,sys,random,subprocess,re,concurrent.futures as cf,collections
@@ -30,15 +31,17 @@ def relic_for(c):
 rnd=random.Random(5);fac=collections.defaultdict(list)
 for p in D['pool']:
   for t in p['traits']:fac[t].append(p['id'])
-FACTIONS=[t for t,v in fac.items() if len(v)<=9]  # facções (atributos e temperamentos têm 11+ membros)
+FACTIONS=[t for t,v in fac.items() if len(v)<=10]  # facções (atributos e temperamentos têm 11+ membros, 14+ com heróis)
 cands=[]
 for t in FACTIONS:
   m=fac[t]
   for _ in range(3 if len(m)>5 else 1):
     c=rnd.sample(m,5) if len(m)>=5 else m+rnd.sample([x for x in POOL if x not in m and set(POOL[x]['traits'])&set(POOL[m[0]]['traits'])-{t}] or [x for x in POOL if x not in m],5-len(m))
     cands.append((tuple(sorted(c)),t))
-for t in[t for t,v in fac.items() if len(v)>9]:
+for t in[t for t,v in fac.items() if len(v)>10]:
   c=rnd.sample(fac[t],5);cands.append((tuple(sorted(c)),t))
+HEROES=[x for x in POOL if POOL[x].get('hero')]
+for _ in range(4):cands.append((tuple(sorted(rnd.sample(HEROES,5))),'heróis'))
 cands=list(dict.fromkeys(cands))
 res=evaluate([(list(c),relic_for(c)) for c,_ in cands])
 theme={key(list(c),relic_for(c)):t for c,t in cands}
@@ -67,9 +70,13 @@ for r,t in seeds:
     if nb['fit']>cur['fit']:cur=nb
   cur['tema']=t;final.append(cur);print('tema',t,round(cur['fit'],2),round(cur['win']),cur['cards'],cur['relic'],flush=True)
 final=sorted(final,key=lambda r:-r['fit'])[:6]
+# comparação pedida pelo Carlos: os 2 melhores decks SEM carta de herói
+noh=[r for r in sorted(cache.values(),key=lambda r:-r['fit']) if not any(POOL[c].get('hero') for c in r['cards'])][:2]
+for r in noh:
+  if r['key'] not in {f['key'] for f in final}:r=dict(r);r['tema']='sem herói';final.append(r)
 out={'note':'6 decks custom (busca no simulador, 30/11). counts = 4 cópias de cada.','decks':[]}
 for i,r in enumerate(final):
   cost=sum(4*PRICE[POOL[c]['rarity']] for c in r['cards'])
-  out['decks'].append({'id':f'custom{i+1}','tema':r['tema'],'counts':{c:4 for c in r['cards']},'startRelic':r['relic'],'fit':r['fit'],'win_nivel6':r['win'],'custo_diamantes':cost})
+  out['decks'].append({'id':f'custom{i+1}','tema':r['tema'],'counts':{c:4 for c in r['cards']},'startRelic':r['relic'],'fit':r['fit'],'win_nivel6':r['win'],'custo_diamantes':cost,'herois':sum(1 for c in r['cards'] if POOL[c].get('hero'))})
 json.dump(out,open('balance/custom/decks_custom.json','w'),indent=1)
 print('DECKS_DONE',flush=True)

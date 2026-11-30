@@ -692,6 +692,176 @@
     "Devastator",
     "Fearless"
    ]
+  },
+  {
+   "id": "hero_goblin",
+   "rarity": 3,
+   "traits": [
+    "Goblin",
+    "Unyielding",
+    "Protector"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_troll",
+   "rarity": 3,
+   "traits": [
+    "Troll",
+    "Devastator",
+    "Impulsive"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_orc",
+   "rarity": 3,
+   "traits": [
+    "Orc",
+    "Devastator",
+    "Fearless"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_meowri",
+   "rarity": 3,
+   "traits": [
+    "Meowri",
+    "Devastator",
+    "Fearless"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_centaur",
+   "rarity": 3,
+   "traits": [
+    "Centaur",
+    "Devastator",
+    "Audacious"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_highelf",
+   "rarity": 3,
+   "traits": [
+    "High Elf",
+    "Predator",
+    "Ruthless"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_forestelf",
+   "rarity": 3,
+   "traits": [
+    "Forest Elf",
+    "Lookout",
+    "Audacious"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_darkelf",
+   "rarity": 3,
+   "traits": [
+    "Dark Elf",
+    "Predator",
+    "Audacious"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_fairy",
+   "rarity": 3,
+   "traits": [
+    "Fairy",
+    "Trailblazer",
+    "Patient"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_ib_marshal",
+   "rarity": 3,
+   "traits": [
+    "Dawnward Order",
+    "Sentinel",
+    "Protector"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_ib_shogun",
+   "rarity": 3,
+   "traits": [
+    "Legends of the East",
+    "Devastator",
+    "Impulsive"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_ib_jarl",
+   "rarity": 3,
+   "traits": [
+    "Frostborn Clans",
+    "Devastator",
+    "Fearless"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_ib_gunslinger",
+   "rarity": 3,
+   "traits": [
+    "Wild West",
+    "Trailblazer",
+    "Ruthless"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_ib_piratequeen",
+   "rarity": 3,
+   "traits": [
+    "Seasalt Crew",
+    "Sentinel",
+    "Patient"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_ib_oracle",
+   "rarity": 3,
+   "traits": [
+    "Arcane",
+    "Unyielding",
+    "Protector"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_ib_hartlord",
+   "rarity": 3,
+   "traits": [
+    "Verdant Covenant",
+    "Trailblazer",
+    "Protector"
+   ],
+   "hero": true
+  },
+  {
+   "id": "hero_ib_wayfarer",
+   "rarity": 3,
+   "traits": [
+    "Dawnward Order",
+    "Devastator",
+    "Fearless"
+   ],
+   "hero": true
   }
  ],
  "relics": [
