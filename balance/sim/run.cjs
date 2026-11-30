@@ -57,6 +57,7 @@ function playFight(s, pol, rec, dt) {
   const fight = { act: A.act(s), layer: s.layer, type: s.current.type, campaign: s.current.campaign || null, force: s.current.forceId || null, bossId: s.current.bossId || null, raid: s.raid ? s.raid.kind || s.current.raidKind : null,
     event: !!s.eventEncounter, enemyRelics: [...(s.ai?.artifacts || [])], enemyLevels: s.ai?.cards ? [s.ai.cards.filter(c => c.level === 1).length, s.ai.cards.filter(c => c.level === 2).length] : null,
     relicOpp: s.relicOpportunities, reinf: s.ai?.reinforcedSwaps, challengeElite: !!s.current.challengeElite, supportConverted: !!s.current.supportConverted, stageGlobal: s.mapBattles, stageLocal: A.localStage(s), rounds: [], fusions: 0, energyLeft: [], playerLevels: [s.cards.filter(c => c.level === 1).length, s.cards.filter(c => c.level === 2).length], gold: s.gold, relics: [...s.artifacts] };
+  if (process.env.GJ_DUEL && !s.eventEncounter) fight.duel = require('./duel.cjs').measure(s, pol, Number(process.env.GJ_DUEL));
   for (let guard = 0; guard < 40; guard++) {
     if (s.phase === 'prep') {
       if (C.stuck(s)) { C.concede(s); fight.conceded = true; break; }
