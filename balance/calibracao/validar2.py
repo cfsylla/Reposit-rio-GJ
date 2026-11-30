@@ -8,6 +8,10 @@ DECKS=sorted({l.split()[2] for l in open('balance/out/endgame/e13_m3_jobs.txt')}
 BASE=[('B1n0',1,'nodes0'),('B1n5',1,'nodes5'),('B2n5',2,'nodes5'),('B2n10',2,'nodes10'),('B2n15',2,'nodes15'),('B3n5',3,'nodes5'),('B3n10',3,'nodes10'),('B3n15',3,'nodes15')]
 log=[json.loads(l) for l in open('balance/calibracao/otim2_log.jsonl')]
 top=[];
+import sys
+if len(sys.argv)>1:  # valida etiquetas escolhidas (ex.: ponto de troca), gravando a partir de cand4
+  pass
+
 for r in sorted(log,key=lambda r:r['J']):
   if all(max(abs(a-b) for a,b in zip(r['x'],t['x']))>0.02 for t in top):top.append(r)
   if len(top)==3:break
@@ -16,7 +20,11 @@ def variant(x):
   return {'aiTune':{'enabled':False},'challengeTune':{'globalScale':0.01},'powerModel':{'on':True,'kt':[round(v,4) for v in kt],'g':g,'alpha':al,'f50':{t:{'k':v['k'],'v':v['v']} for t,v in DATA['f50'].items()},'tree':DATA['tree']}}
 def run(cmd,env):
   e=dict(os.environ);e.update(env);subprocess.run(cmd,env=e,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+if len(sys.argv)>1:
+  top=[r for r in log if r['tag'] in sys.argv[1].split(',')];OFF=3
+else:OFF=0
 for i,t in enumerate(top):
+  i+=OFF
   d=f'{OUT}/cand{i+1}';os.makedirs(d,exist_ok=True);vf=f'{d}/variant.json';json.dump(variant(t['x']),open(vf,'w'));json.dump(t,open(f'{d}/otim.json','w'))
   jobs=[]
   for l in open('balance/out/endgame/e9_jobs.txt'):
