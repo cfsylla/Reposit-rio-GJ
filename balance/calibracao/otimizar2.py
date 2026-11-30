@@ -81,7 +81,7 @@ def score(m,detail=False):
     v=m[f'E{lv}'];e+=((40-v)/4)**2 if v<40 else ((v-70)/4)**2 if v>70 else 0;e+=((v-55)/20)**2
   T['endgame']=e
   T['boss_muro']=gap(50,m['M_boss'],5)
-  T['simples_mata']=gap(3,m['M_simples'],1.5)+gap(m['M_simples'],10,2)
+  T['simples_mata']=gap(3,m['M_simples'],0.5)+gap(m['M_simples'],10,2)  # peso maior (12:20): com 1,5 o otimizador ignorava este alvo
   T['elite_ordem']=gap(m['M_simples'],m['M_elite']+m['M_ordem'],3)
   L=lambda a,t:m.get(f'L{a}_{t}',0.0)
   T['mapas']=sum(gap(L(a,t),L(a+1,t),1.5) for t in TY for a in(1,2))
@@ -93,6 +93,7 @@ def clip(x):return [min(HI[i],max(LO[i],x[i])) for i in range(6)]
 LOG='balance/calibracao/otim2_log.jsonl';cache={}
 if os.path.exists(LOG):
   for l in open(LOG):r=json.loads(l);cache[tuple(r['x'])]=r
+for r in cache.values():r['J'],r['T']=score(r['m'],True)  # alvo revisado: recalcula a nota das avaliações já feitas
 def f(x):
   x=tuple(round(v,3) for v in clip(x))
   if x in cache:return cache[x]['J']
