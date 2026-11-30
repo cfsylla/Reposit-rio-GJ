@@ -8,7 +8,7 @@
  * Raids (formação própria), treino e tutorial não usam níveis. Os fatores e barreiras continuam como estão. */
 (function(root){'use strict';
 const G=root.Game,A=root.JourneyActs;
-const TUNE=root.JOURNEY_AI_TUNE=Object.assign({enabled:true,max:4,refreshMax:2,minEnergy:2},root.JOURNEY_AI_TUNE||{});
+const TUNE=root.JOURNEY_AI_TUNE=Object.assign({enabled:true,max:4,refreshMax:2,minEnergy:2,place:true,refresh:true},root.JOURNEY_AI_TUNE||{});
 const BY=G.BY,ORDER=['blackfang','dawncrest'];
 function base(ai){return ai?.elite?2:1;}
 function rank(n){if(!n)return 0;if(n.type==='boss')return 3;if(ORDER.includes(n.campaign))return 2;if(n.type==='elite')return 1;return 0;}
@@ -21,7 +21,7 @@ const threat=t=>t.atk/t.rate;
  * - tanques (corpo a corpo mais resistentes) na frente das colunas onde o jogador tem mais ameaça;
  * - corpo a corpo de dano nas colunas onde o jogador tem atiradores sem proteção (flanco);
  * - médio alcance atrás dos próprios tanques; longo alcance nas colunas mais seguras. */
-function place(s,ai,placed){if(!(ai.level>=3)||!ai.seen?.length||!placed.length)return false;
+function place(s,ai,placed){if(!TUNE.place||!(ai.level>=3)||!ai.seen?.length||!placed.length)return false;
  const front=[0,0,0,0,0],back=[0,0,0,0,0];
  for(const u of ai.seen){const t=BY[u.type];if(!t)continue;const col=u.pos%5;if(t.range>100)back[col]+=threat(t);else front[col]+=threat(t);}
  const total=front.map((f,i)=>f+back[i]*.5),cols=[0,1,2,3,4];
@@ -42,7 +42,7 @@ function place(s,ai,placed){if(!(ai.level>=3)||!ai.seen?.length||!placed.length)
  * que funda, repita um tipo já em jogo ou feche um patamar de trait. */
 function useful(ai,c,lookup){const own=[...ai.board,...ai.bench].filter(Boolean).map(lookup);if(own.some(v=>v.type===c.type))return true;
  const tc=G.counts(ai.board.filter(Boolean).map(lookup));return BY[c.type].traits.some(tr=>{const tiers=root.JourneyTraits?.D?.[tr]?.thresholds||[2,4];return tc[tr]===tiers[0]-1||tc[tr]===tiers[1]-1;});}
-function refresh(s,ai,lookup){if(!(ai.level>=4)||!TUNE.enabled)return false;if(ai.refreshRound!==s.round){ai.refreshRound=s.round;ai.refreshes=0;}
+function refresh(s,ai,lookup){if(!(ai.level>=4)||!TUNE.enabled||!TUNE.refresh)return false;if(ai.refreshRound!==s.round){ai.refreshRound=s.round;ai.refreshes=0;}
  if(ai.refreshes>=TUNE.refreshMax||ai.energy<TUNE.minEnergy||!ai.hand.length)return false;
  const on=ai.board.filter(Boolean);if(on.length>=G.maxUnits(s,true))return false;
  const playable=ai.hand.map(lookup).filter(c=>G.cost(c)<=ai.energy);
