@@ -1,7 +1,6 @@
-# Etapa 1: documento de experiência (rascunho, 30/11/2026)
+# Etapa 1: documento de experiência (fechado, 30/11/2026)
 
 Montado a partir das decisões já registradas pelo Carlos. Cada item traz a fonte.
-Itens marcados **[falta]** não aparecem em nenhuma decisão registrada.
 
 ## 1. Princípio geral
 - "As mecânicas se sobrepõem, mantendo a dificuldade dentro da margem aceitável, com um desafio gratificante de vencer e o jogo divertido. **Não pode ficar nem impossível nem muito fácil.**" (chat, 22/11)
@@ -32,7 +31,11 @@ Itens marcados **[falta]** não aparecem em nenhuma decisão registrada.
 - **Raids e Titãs:** toda derrota nelas foi por 0×5. É a barreira mais dura e ainda não foi revisada.
 - **Endgame:** "Foi muito fácil até o boss do mapa 2. No mapa 3 senti uma escalada de dificuldade." As derrotas aconteceram na entrada do mapa 3.
 
-## 5. Lacunas (nenhuma decisão registrada)
-- **[falta] A.** O boss deve ser um muro (onde a maioria das runs termina) ou só o topo de uma rampa?
-- **[falta] B.** Batalha simples pode derrubar uma run mal montada, ou deve ser quase impossível perder nela?
-- **[falta] C.** No jogo base, a maioria das derrotas no mapa 1 é o desejado (aprendizado) ou é sintoma?
+## 5. Respostas do Carlos (30/11)
+- **Boss = muro.** É o ponto onde a maior parte das runs deve terminar.
+- **A batalha simples pode derrubar uma run mal montada** (rara, mas possível).
+- **As derrotas no mapa 1 no início são desejadas:** é a fase de aprendizado, com a árvore menos avançada.
+
+## 6. Regras que o modelo precisa respeitar
+- **Raids e Titãs:** para vencer, basta ganhar **uma** rodada antes de perder 5. Perder rodadas é normal; derrota no confronto = 0×5. A medida certa é a chance de perder o confronto inteiro, não a de perder rodadas.
+- **Árvore de skills:** o jogador fica mais forte a cada run (XP → nós). O alvo é sempre **por fase da carreira (estado da árvore)**, nunca fixo. Referências: 0 a 10 nós no início; 17 a 21 nós na 1ª vitória; cerca de 15 runs vencidas depois para chegar aos 60 nós.
