@@ -1,0 +1,98 @@
+{
+ "note": "Decks custom de jogador (não meta), 01/12: montados à mão como um jogador testando opções.",
+ "decks": [
+  {
+   "id": "jog1",
+   "tema": "Fã de facção: Frostborn completo, sem cuidar de fusão",
+   "counts": {
+    "viking": 4,
+    "berserker": 4,
+    "shieldmaiden": 4,
+    "huntress": 4,
+    "shaman": 2,
+    "glutton": 2
+   },
+   "startRelic": "warcry",
+   "custo_diamantes": 260,
+   "herois": 0
+  },
+  {
+   "id": "jog2",
+   "tema": "Orçamento: só cartas comuns",
+   "counts": {
+    "warrior": 4,
+    "gladiator": 4,
+    "lancer": 4,
+    "fighter": 4,
+    "pirate": 4
+   },
+   "startRelic": "precision",
+   "custo_diamantes": 200,
+   "herois": 0
+  },
+  {
+   "id": "jog3",
+   "tema": "Variedade: 10 personagens × 2, sem tema",
+   "counts": {
+    "mage": 2,
+    "samurai": 2,
+    "elf_archer": 2,
+    "orc_fighter": 2,
+    "goblin_brute": 2,
+    "pirate_captain": 2,
+    "ranger": 2,
+    "viking": 2,
+    "feline_rogue": 2,
+    "centaur_lancer": 2
+   },
+   "startRelic": "heart",
+   "custo_diamantes": 320,
+   "herois": 0
+  },
+  {
+   "id": "jog4",
+   "tema": "Pronto melhorado: Linha de Fogo com ajustes",
+   "counts": {
+    "ranger": 4,
+    "crossbowman": 3,
+    "bastion": 3,
+    "musketeer": 3,
+    "archer": 3,
+    "cannoneer": 2,
+    "priestess": 2
+   },
+   "startRelic": "scope",
+   "custo_diamantes": 345,
+   "herois": 0
+  },
+  {
+   "id": "jog5",
+   "tema": "Cartas raras favoritas, sem sinergia",
+   "counts": {
+    "sage": 4,
+    "cannoneer": 4,
+    "pirate_admiral": 4,
+    "goblin_king": 4,
+    "martial_artist": 4
+   },
+   "startRelic": "spark",
+   "custo_diamantes": 480,
+   "herois": 0
+  },
+  {
+   "id": "jog6",
+   "tema": "Tema Legends of the East com 2 Shoguns",
+   "counts": {
+    "hero_ib_shogun": 2,
+    "samurai": 4,
+    "shinobi": 4,
+    "ronin": 4,
+    "fighter": 3,
+    "kinoichi": 3
+   },
+   "startRelic": "honor",
+   "custo_diamantes": 305,
+   "herois": 2
+  }
+ ]
+}
