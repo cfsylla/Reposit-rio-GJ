@@ -1,0 +1,498 @@
+{
+ "note": "Teste do her\u00f3i com sinergia: hs_ = com her\u00f3i \u00d71, hn_ = mesmo deck sem her\u00f3i.",
+ "decks": [
+  {
+   "id": "hs_hero_centaur",
+   "heroi": "hero_centaur",
+   "faccao": "Centaur",
+   "membros_faccao": 3,
+   "counts": {
+    "centaur_crossbow": 4,
+    "centaur_lancer": 4,
+    "centaur_swordsman": 4,
+    "dark_elf_noble": 4,
+    "eagle_druid": 3,
+    "hero_centaur": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_centaur",
+   "heroi": null,
+   "faccao": "Centaur",
+   "membros_faccao": 3,
+   "counts": {
+    "centaur_crossbow": 4,
+    "centaur_lancer": 4,
+    "centaur_swordsman": 4,
+    "dark_elf_noble": 4,
+    "eagle_druid": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_darkelf",
+   "heroi": "hero_darkelf",
+   "faccao": "Dark Elf",
+   "membros_faccao": 5,
+   "counts": {
+    "blackfang_guardian": 4,
+    "dark_elf_noble": 4,
+    "dark_elf_archer": 4,
+    "dark_elf_mage": 4,
+    "dark_elf_warrior": 3,
+    "hero_darkelf": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_darkelf",
+   "heroi": null,
+   "faccao": "Dark Elf",
+   "membros_faccao": 5,
+   "counts": {
+    "blackfang_guardian": 4,
+    "dark_elf_noble": 4,
+    "dark_elf_archer": 4,
+    "dark_elf_mage": 4,
+    "dark_elf_warrior": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_fairy",
+   "heroi": "hero_fairy",
+   "faccao": "Fairy",
+   "membros_faccao": 1,
+   "counts": {
+    "flower_fairy": 4,
+    "pirate_admiral": 4,
+    "centaur_lancer": 4,
+    "eagle_druid": 4,
+    "feline_arcanist": 3,
+    "hero_fairy": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_fairy",
+   "heroi": null,
+   "faccao": "Fairy",
+   "membros_faccao": 1,
+   "counts": {
+    "flower_fairy": 4,
+    "pirate_admiral": 4,
+    "centaur_lancer": 4,
+    "eagle_druid": 4,
+    "feline_arcanist": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_forestelf",
+   "heroi": "hero_forestelf",
+   "faccao": "Forest Elf",
+   "membros_faccao": 4,
+   "counts": {
+    "woodland_flailer": 4,
+    "woodland_predator": 4,
+    "woodland_scout": 4,
+    "woodland_lancer": 4,
+    "centaur_crossbow": 3,
+    "hero_forestelf": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_forestelf",
+   "heroi": null,
+   "faccao": "Forest Elf",
+   "membros_faccao": 4,
+   "counts": {
+    "woodland_flailer": 4,
+    "woodland_predator": 4,
+    "woodland_scout": 4,
+    "woodland_lancer": 4,
+    "centaur_crossbow": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_goblin",
+   "heroi": "hero_goblin",
+   "faccao": "Goblin",
+   "membros_faccao": 6,
+   "counts": {
+    "goblin_king": 4,
+    "goblin_bomber": 4,
+    "goblin_archer": 4,
+    "goblin_brute": 4,
+    "goblin_rider": 3,
+    "hero_goblin": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_goblin",
+   "heroi": null,
+   "faccao": "Goblin",
+   "membros_faccao": 6,
+   "counts": {
+    "goblin_king": 4,
+    "goblin_bomber": 4,
+    "goblin_archer": 4,
+    "goblin_brute": 4,
+    "goblin_rider": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_highelf",
+   "heroi": "hero_highelf",
+   "faccao": "High Elf",
+   "membros_faccao": 5,
+   "counts": {
+    "elf_noble": 4,
+    "elf_archer": 4,
+    "elf_guardian": 4,
+    "elf_halberdier": 4,
+    "elf_harpist": 3,
+    "hero_highelf": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_highelf",
+   "heroi": null,
+   "faccao": "High Elf",
+   "membros_faccao": 5,
+   "counts": {
+    "elf_noble": 4,
+    "elf_archer": 4,
+    "elf_guardian": 4,
+    "elf_halberdier": 4,
+    "elf_harpist": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_ib_gunslinger",
+   "heroi": "hero_ib_gunslinger",
+   "faccao": "Wild West",
+   "membros_faccao": 4,
+   "counts": {
+    "sheriff": 4,
+    "cowboy": 4,
+    "gunner": 4,
+    "miner": 4,
+    "goblin_spearman": 3,
+    "hero_ib_gunslinger": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_ib_gunslinger",
+   "heroi": null,
+   "faccao": "Wild West",
+   "membros_faccao": 4,
+   "counts": {
+    "sheriff": 4,
+    "cowboy": 4,
+    "gunner": 4,
+    "miner": 4,
+    "goblin_spearman": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_ib_hartlord",
+   "heroi": "hero_ib_hartlord",
+   "faccao": "Verdant Covenant",
+   "membros_faccao": 5,
+   "counts": {
+    "archer": 4,
+    "bear_druid": 4,
+    "eagle_druid": 4,
+    "ranger": 4,
+    "crossbowman": 3,
+    "hero_ib_hartlord": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_ib_hartlord",
+   "heroi": null,
+   "faccao": "Verdant Covenant",
+   "membros_faccao": 5,
+   "counts": {
+    "archer": 4,
+    "bear_druid": 4,
+    "eagle_druid": 4,
+    "ranger": 4,
+    "crossbowman": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_ib_jarl",
+   "heroi": "hero_ib_jarl",
+   "faccao": "Frostborn Clans",
+   "membros_faccao": 6,
+   "counts": {
+    "shaman": 4,
+    "huntress": 4,
+    "shieldmaiden": 4,
+    "berserker": 4,
+    "glutton": 3,
+    "hero_ib_jarl": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_ib_jarl",
+   "heroi": null,
+   "faccao": "Frostborn Clans",
+   "membros_faccao": 6,
+   "counts": {
+    "shaman": 4,
+    "huntress": 4,
+    "shieldmaiden": 4,
+    "berserker": 4,
+    "glutton": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_ib_marshal",
+   "heroi": "hero_ib_marshal",
+   "faccao": "Dawnward Order",
+   "membros_faccao": 8,
+   "counts": {
+    "duelist": 4,
+    "musketeer": 4,
+    "swordsman": 4,
+    "bastion": 4,
+    "cavalier": 3,
+    "hero_ib_marshal": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_ib_marshal",
+   "heroi": null,
+   "faccao": "Dawnward Order",
+   "membros_faccao": 8,
+   "counts": {
+    "duelist": 4,
+    "musketeer": 4,
+    "swordsman": 4,
+    "bastion": 4,
+    "cavalier": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_ib_oracle",
+   "heroi": "hero_ib_oracle",
+   "faccao": "Arcane",
+   "membros_faccao": 5,
+   "counts": {
+    "sage": 4,
+    "bard": 4,
+    "mage": 4,
+    "priestess": 4,
+    "sorceress": 3,
+    "hero_ib_oracle": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_ib_oracle",
+   "heroi": null,
+   "faccao": "Arcane",
+   "membros_faccao": 5,
+   "counts": {
+    "sage": 4,
+    "bard": 4,
+    "mage": 4,
+    "priestess": 4,
+    "sorceress": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_ib_piratequeen",
+   "heroi": "hero_ib_piratequeen",
+   "faccao": "Seasalt Crew",
+   "membros_faccao": 5,
+   "counts": {
+    "cannoneer": 4,
+    "pirate_admiral": 4,
+    "pirate_captain": 4,
+    "pirate": 4,
+    "shackled_pirate": 3,
+    "hero_ib_piratequeen": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_ib_piratequeen",
+   "heroi": null,
+   "faccao": "Seasalt Crew",
+   "membros_faccao": 5,
+   "counts": {
+    "cannoneer": 4,
+    "pirate_admiral": 4,
+    "pirate_captain": 4,
+    "pirate": 4,
+    "shackled_pirate": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_ib_shogun",
+   "heroi": "hero_ib_shogun",
+   "faccao": "Legends of the East",
+   "membros_faccao": 8,
+   "counts": {
+    "martial_artist": 4,
+    "shaolin": 4,
+    "kinoichi": 4,
+    "omnamusha": 4,
+    "ronin": 3,
+    "hero_ib_shogun": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_ib_shogun",
+   "heroi": null,
+   "faccao": "Legends of the East",
+   "membros_faccao": 8,
+   "counts": {
+    "martial_artist": 4,
+    "shaolin": 4,
+    "kinoichi": 4,
+    "omnamusha": 4,
+    "ronin": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_ib_wayfarer",
+   "heroi": "hero_ib_wayfarer",
+   "faccao": "Dawnward Order",
+   "membros_faccao": 8,
+   "counts": {
+    "duelist": 4,
+    "musketeer": 4,
+    "swordsman": 4,
+    "bastion": 4,
+    "cavalier": 3,
+    "hero_ib_wayfarer": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_ib_wayfarer",
+   "heroi": null,
+   "faccao": "Dawnward Order",
+   "membros_faccao": 8,
+   "counts": {
+    "duelist": 4,
+    "musketeer": 4,
+    "swordsman": 4,
+    "bastion": 4,
+    "cavalier": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_meowri",
+   "heroi": "hero_meowri",
+   "faccao": "Meowri",
+   "membros_faccao": 5,
+   "counts": {
+    "feline_arcanist": 4,
+    "feline_drummer": 4,
+    "feline_fighter": 4,
+    "feline_rogue": 4,
+    "feline_swordsman": 3,
+    "hero_meowri": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_meowri",
+   "heroi": null,
+   "faccao": "Meowri",
+   "membros_faccao": 5,
+   "counts": {
+    "feline_arcanist": 4,
+    "feline_drummer": 4,
+    "feline_fighter": 4,
+    "feline_rogue": 4,
+    "feline_swordsman": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_orc",
+   "heroi": "hero_orc",
+   "faccao": "Orc",
+   "membros_faccao": 3,
+   "counts": {
+    "orc_berserker": 4,
+    "orc_fighter": 4,
+    "orc_warrior": 4,
+    "swordsman": 4,
+    "woodland_flailer": 3,
+    "hero_orc": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_orc",
+   "heroi": null,
+   "faccao": "Orc",
+   "membros_faccao": 3,
+   "counts": {
+    "orc_berserker": 4,
+    "orc_fighter": 4,
+    "orc_warrior": 4,
+    "swordsman": 4,
+    "woodland_flailer": 4
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hs_hero_troll",
+   "heroi": "hero_troll",
+   "faccao": "Troll",
+   "membros_faccao": 4,
+   "counts": {
+    "snow_troll": 4,
+    "troll": 4,
+    "cave_troll": 4,
+    "mountain_troll": 4,
+    "elf_halberdier": 3,
+    "hero_troll": 1
+   },
+   "startRelic": "banner"
+  },
+  {
+   "id": "hn_hero_troll",
+   "heroi": null,
+   "faccao": "Troll",
+   "membros_faccao": 4,
+   "counts": {
+    "snow_troll": 4,
+    "troll": 4,
+    "cave_troll": 4,
+    "mountain_troll": 4,
+    "elf_halberdier": 4
+   },
+   "startRelic": "banner"
+  }
+ ]
+}
