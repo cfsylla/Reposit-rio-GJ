@@ -1,17 +1,17 @@
 ## Jogo base (% de vitória, 24 decks prontos × 24 seeds = 576 runs por grupo, ±95%)
 
-| Grupo | Hoje (medição antiga, 10 decks) | C ajustada |
+| Grupo | Hoje | C ajustada |
 |---|---|---|
-| 1 mapa, 0 nós | 15 ±4 | 31 ±4 |
-| 1 mapa, 5 nós | 54 ±6 | 55 ±4 |
-| 2 mapas, 5 nós | 12 ±4 | 12 ±3 |
-| 2 mapas, 10 nós | 33 ±6 | 21 ±3 |
-| 2 mapas, 15 nós | 57 ±6 | 30 ±4 |
-| 3 mapas, 5 nós | 2 ±2 | 5 ±2 |
-| 3 mapas, 10 nós | 5 ±3 | 10 ±2 |
-| 3 mapas, 15 nós | 18 ±5 | 14 ±3 |
+| 1 mapa, 0 nós | 15 ±3 | 31 ±4 |
+| 1 mapa, 5 nós | 52 ±4 | 55 ±4 |
+| 2 mapas, 5 nós | 12 ±3 | 12 ±3 |
+| 2 mapas, 10 nós | 34 ±4 | 21 ±3 |
+| 2 mapas, 15 nós | 58 ±4 | 30 ±4 |
+| 3 mapas, 5 nós | 2 ±1 | 5 ±2 |
+| 3 mapas, 10 nós | 7 ±2 | 10 ±2 |
+| 3 mapas, 15 nós | 15 ±3 | 14 ±3 |
 
-Mortes por tipo no jogo base (% das mortes): hoje {'simples': 15, 'elite': 5, 'ordem': 27, 'raid/titã': 18, 'boss': 36} · C ajustada {'simples': 1, 'elite': 2, 'ordem': 2, 'raid/titã': 18, 'boss': 78}
+Mortes por tipo no jogo base (% das mortes): hoje {'simples': 15, 'elite': 4, 'ordem': 26, 'raid/titã': 15, 'boss': 39} · C ajustada {'simples': 1, 'elite': 2, 'ordem': 2, 'raid/titã': 18, 'boss': 78}
 
 ## Endgame: % de vitória por nível, 24 decks prontos (15 seeds = 360 runs por nível, ±5)
 
@@ -61,8 +61,8 @@ Mortes por tipo no jogo base (% das mortes): hoje {'simples': 15, 'elite': 5, 'o
 | custom4 | Devastator | 0 | laststand | 260 | 52 | 50 | 44 | 37 | 34 |
 | custom5 | Sentinel | 0 | quickstart | 340 | 53 | 45 | 42 | 37 | 34 |
 | custom6 | Orc | 0 | hourglass | 300 | 50 | 46 | 38 | 36 | 33 |
-| custom3_h1 | Verdant Covenant | 1 | laststand | – | 88 | – | – | – | – |
-| custom4_h1 | Devastator | 1 | laststand | – | – | – | – | – | – |
+| custom3_h1 | Verdant Covenant | 1 | laststand | – | 69 | 61 | 53 | 47 | 42 |
+| custom4_h1 | Devastator | 1 | laststand | – | 58 | 47 | 49 | 44 | 39 |
 
 ### Decks custom por bloco de nível (escala cheia e teto 6)
 
@@ -78,8 +78,8 @@ escala cheia:
 | custom4 | 84 | 69 | 33 | 11 | 4 | 4 |
 | custom5 | 67 | 60 | 36 | 20 | 16 | 7 |
 | custom6 | 84 | 62 | 36 | 13 | 2 | 2 |
-| custom3_h1 | – | – | – | – | – | – |
-| custom4_h1 | – | – | – | – | – | – |
+| custom3_h1 | 89 | 73 | 51 | 29 | 4 | 4 |
+| custom4_h1 | 87 | 71 | 49 | 13 | 13 | 2 |
 
 teto 6:
 
@@ -92,8 +92,8 @@ teto 6:
 | custom4 | 84 | 69 | 42 | 27 | 18 | 22 |
 | custom5 | 67 | 60 | 36 | 29 | 31 | 29 |
 | custom6 | 84 | 62 | 33 | 24 | 20 | 4 |
-| custom3_h1 | – | – | – | – | – | – |
-| custom4_h1 | – | – | – | – | – | – |
+| custom3_h1 | 89 | 73 | 56 | 42 | 31 | 29 |
+| custom4_h1 | 87 | 71 | 49 | 33 | 31 | 22 |
 
 ## Onde morrem no endgame (24 decks prontos)
 
@@ -128,23 +128,23 @@ teto 6:
 
 Jogo base 3 mapas (5/10/15 nós), mesma tabela:
 
-| Mapa | Tipo | hoje (antiga) | C ajustada |
+| Mapa | Tipo | hoje | C ajustada |
 |---|---|---|---|
-| 1 | simples | 0.0% (3%) | 0.0% (7%) |
-| 1 | elite | 3.6% (13%) | 0.0% (4%) |
-| 1 | ordem | 4.3% (17%) | 0.0% (9%) |
-| 1 | raid/titã | 7.6% (100%) | 7.3% (100%) |
-| 1 | boss | 12.0% (60%) | 31.5% (79%) |
-| 2 | simples | 3.4% (16%) | 0.1% (5%) |
-| 2 | elite | 2.4% (16%) | 1.7% (14%) |
-| 2 | ordem | 15.2% (34%) | 0.8% (11%) |
-| 2 | raid/titã | 16.7% (100%) | 18.8% (100%) |
-| 2 | boss | 30.1% (69%) | 65.3% (87%) |
-| 3 | simples | 1.9% (11%) | 0.3% (4%) |
-| 3 | elite | 3.2% (15%) | 12.6% (28%) |
-| 3 | ordem | 22.9% (47%) | 9.1% (32%) |
-| 3 | raid/titã | 18.3% (100%) | 12.2% (100%) |
-| 3 | boss | 63.3% (94%) | 48.1% (87%) |
+| 1 | simples | 0.0% (7%) | 0.0% (7%) |
+| 1 | elite | 2.3% (14%) | 0.0% (4%) |
+| 1 | ordem | 4.2% (22%) | 0.0% (9%) |
+| 1 | raid/titã | 6.9% (100%) | 7.3% (100%) |
+| 1 | boss | 13.9% (63%) | 31.5% (79%) |
+| 2 | simples | 3.2% (18%) | 0.1% (5%) |
+| 2 | elite | 3.1% (21%) | 1.7% (14%) |
+| 2 | ordem | 13.7% (35%) | 0.8% (11%) |
+| 2 | raid/titã | 12.8% (99%) | 18.8% (100%) |
+| 2 | boss | 31.3% (69%) | 65.3% (87%) |
+| 3 | simples | 2.5% (13%) | 0.3% (4%) |
+| 3 | elite | 3.7% (22%) | 12.6% (28%) |
+| 3 | ordem | 26.7% (52%) | 9.1% (32%) |
+| 3 | raid/titã | 14.1% (100%) | 12.2% (100%) |
+| 3 | boss | 65.0% (94%) | 48.1% (87%) |
 
 ## Diamantes no endgame (ganho de perfil por run, árvore completa)
 
@@ -160,7 +160,20 @@ Jogo base 3 mapas (5/10/15 nós), mesma tabela:
 
 | Configuração | Carreiras com vitória | Run da 1ª vitória (mediana · p25–p75) | Nós na 1ª vitória (mediana) | Tempo humano estimado (mediana) | Diamantes até a 1ª vitória (mediana) |
 |---|---|---|---|---|---|
-| Hoje | ainda não medido | | | | |
+| Hoje | 48/48 | 16 · 11–19 | 21 | 6 h | 416 |
+
+Hoje, vitória por faixa de runs:
+
+| Runs | Nós no início (média) | Vence | Diamantes por run |
+|---|---|---|---|
+| 1–5 | 1.4 | 1% | 16.7 |
+| 6–10 | 7.8 | 5% | 27.7 |
+| 11–15 | 16.8 | 20% | 39.0 |
+| 16–20 | 24.9 | 45% | 50.8 |
+| 21–25 | 34.2 | 68% | 57.9 |
+| 26–30 | 43.0 | 82% | 60.3 |
+| 31–35 | 50.6 | 93% | 63.1 |
+| 36–40 | 55.5 | 94% | 67.0 |
 | C ajustada | 48/48 | 12 · 7–18 | 20 | 5 h | 396 |
 
 C ajustada, vitória por faixa de runs:

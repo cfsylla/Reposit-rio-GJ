@@ -136,6 +136,7 @@ def tempo(r):
   return TH[f'derrota mapa {min(3,a)}']['mediana']
 pr('\n## Carreira: primeira vitória (24 decks × 2 carreiras, até 40 runs)\n')
 pr('| Configuração | Carreiras com vitória | Run da 1ª vitória (mediana · p25–p75) | Nós na 1ª vitória (mediana) | Tempo humano estimado (mediana) | Diamantes até a 1ª vitória (mediana) |\n|---|---|---|---|---|---|')
+SUB=[]
 for tag,n in[('hoje','Hoje'),('cadj','C ajustada')]:
   fs=glob.glob(O+f'{tag}/carreira/*.jsonl')
   if not fs:pr(f'| {n} | ainda não medido | | | | |');continue
@@ -150,10 +151,11 @@ for tag,n in[('hoje','Hoje'),('cadj','C ajustada')]:
   q=lambda xs,p:sorted(xs)[int(p*(len(xs)-1))] if xs else None
   pr(f'| {n} | {len(K)}/{tot} | {f0(st.median(K) if K else None)} · {f0(q(K,.25))}–{f0(q(K,.75))} | {f0(st.median(N) if N else None)} | {f0(st.median(T)/60 if T else None)} h | {f0(st.median(D) if D else None)} |')
   # tabela por faixa de runs
-  pr(f'\n{n}, vitória por faixa de runs:\n\n| Runs | Nós no início (média) | Vence | Diamantes por run |\n|---|---|---|---|')
+  SUB.append(f'\n{n}, vitória por faixa de runs:\n\n| Runs | Nós no início (média) | Vence | Diamantes por run |\n|---|---|---|---|')
   allr=[r for rs in car.values() for r in rs]
   for a in range(1,41,5):
     rr=[r for r in allr if a<=r['run']<a+5]
     if not rr:continue
-    pr(f"| {a}–{a+4} | {st.mean(r['nodesBefore'] for r in rr):.1f} | {f0(w(rr))}% | {st.mean((r.get('diamonds') or {}).get('perfil',0) for r in rr):.1f} |")
+    SUB.append(f"| {a}–{a+4} | {st.mean(r['nodesBefore'] for r in rr):.1f} | {f0(w(rr))}% | {st.mean((r.get('diamonds') or {}).get('perfil',0) for r in rr):.1f} |")
+P.extend(SUB)
 open('balance/calibracao/rodada3_tabelas.md','w').write('\n'.join(P)+'\n');print('\n'.join(P))
