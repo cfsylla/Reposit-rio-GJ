@@ -13,3 +13,12 @@ etapa 1: 55 candidatos
 21.81 50 ['hero_darkelf', 'hero_goblin', 'hero_highelf', 'hero_orc', 'hero_troll'] banner
 relíquias (top 8): ['quickstart', 'banner', 'chain', 'honor', 'hourglass', 'laststand', 'dormant_sword', 'houses']
 tema heróis herói 26.69 94 ['feline_swordsman', 'hero_darkelf', 'hero_fairy', 'hero_ib_shogun', 'hero_meowri'] banner
+tema Impulsive herói 26.69 88 ['archer', 'cannoneer', 'elf_halberdier', 'hero_ib_shogun', 'mountain_troll'] chain
+tema Protector herói 26.19 75 ['centaur_lancer', 'hero_goblin', 'hero_ib_marshal', 'hero_ib_oracle', 'sage'] quickstart
+tema Dawnward Order herói 26.25 75 ['cavalier', 'duelist', 'hero_ib_wayfarer', 'musketeer', 'swordsman'] dormant_sword
+tema Verdant Covenant sem herói 25.62 69 ['bear_druid', 'dark_elf_archer', 'eagle_druid', 'gladiator', 'ranger'] laststand
+tema Devastator sem herói 25.12 56 ['elf_halberdier', 'feline_swordsman', 'orc_berserker', 'orc_fighter', 'viking'] laststand
+tema Trailblazer sem herói 22.44 50 ['cannoneer', 'centaur_lancer', 'eagle_druid', 'feline_fighter', 'pirate'] laststand
+tema Sentinel sem herói 24.56 62 ['dark_elf_warrior', 'gladiator', 'pirate_admiral', 'shaman', 'shaolin'] quickstart
+tema Unyielding sem herói 19.56 25 ['fighter', 'goblin_brute', 'priestess', 'sage', 'snow_troll'] honor
+tema Seasalt Crew sem herói 16.25 6 ['cannoneer', 'feline_drummer', 'pirate', 'pirate_captain', 'shackled_pirate'] hourglass
