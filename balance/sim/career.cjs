@@ -29,7 +29,7 @@ for (const deck of decks) for (const c of careers) {
     const h1 = Tree.profile().history, xpR3 = rec.xpR3 || null; void h0; void h1;
     unlocked = [...unlocked, ...rec.treeBought];
     const banked = Tree.level ? rec.treeXp - treeXp : null; if (Tree.level) treeXp = rec.treeXp;
-    const row = { deck, career: c, run: k, seed, result: rec.result, act: rec.act, wins: rec.wins, xpR3, windows: rec.windows || [], deathAt: rec.deathAt || null, xp: Tree.level ? banked : xpOf(rec), level: Tree.level ? Math.min(Tree.LEVEL.maxLevel, Math.floor(treeXp / 10)) : null, nodesBefore: before, nodesAfter: unlocked.length, costBefore: cBefore, bought: rec.treeBought };
+    const row = { deck, career: c, run: k, seed, result: rec.result, act: rec.act, wins: rec.wins, xpR3, windows: rec.windows || [], deathAt: rec.deathAt || null, xp: Tree.level ? banked : xpOf(rec), level: Tree.level ? Math.min(Tree.LEVEL.maxLevel, Math.floor(treeXp / 10)) : null, nodesBefore: before, nodesAfter: unlocked.length, costBefore: cBefore, bought: rec.treeBought, diamonds: rec.diamonds || null };
     if (out) out.write(JSON.stringify(row) + '\n');
     console.log([deck, 'c' + c, 'run' + k, rec.result, 'act' + rec.act, 'wins=' + rec.wins, 'xp=' + row.xp, 'nodes ' + before + '->' + unlocked.length].join(' '));
   }
