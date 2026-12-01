@@ -4,11 +4,11 @@ Nada foi alterado no jogo real. Tudo rodou na cópia de teste (`game_v65_teste`)
 
 ## 1. Resumo
 
-> **Correção (09:45 UTC):** a 1ª versão deste relatório tinha um erro meu. No endgame, usei a árvore travada em cap300 em todos os níveis. O método validado (e9) aumenta o teto com o nível: cap300 no nível 1, árvore cheia a partir do 14. O endgame foi refeito com o teto certo (`rodada3b.py`), e o "hoje" refeito bate exatamente com a medição antiga nos 10 decks em comum. **Jogo base, carreira, diamantes da carreira e decks custom não mudam.** Do endgame corrigido já saiu "hoje" completo e a C ajustada com teto 6 até o nível 13. As outras variantes de escala seguem rodando, e a recomendação de teto fica para quando terminarem.
+> **Correção (09:45 UTC):** a 1ª versão deste relatório tinha um erro meu. No endgame, usei a árvore travada em cap300 em todos os níveis. O método validado (e9) aumenta o teto com o nível: cap300 no nível 1, árvore cheia a partir do 14. O endgame foi refeito com o teto certo (`rodada3b.py`), e o "hoje" refeito bate exatamente com a medição antiga nos 10 decks em comum. **Jogo base, carreira, diamantes da carreira e decks custom não mudam.** Do endgame corrigido já saíram "hoje" e a C ajustada com teto 6, completos (10:00 UTC). As outras variantes de escala seguem rodando, e a recomendação de teto fica para quando terminarem.
 
 1. **A 1ª vitória chega antes na C ajustada:** run 12 (≈ 5 h de jogo, 20 nós), contra a run 16 (≈ 6 h, 21 nós) de hoje. Nesse momento o jogador acumulou cerca de 400 💎, o preço de um deck custom forte (260–440).
 2. **Jogo base:** a C ajustada bate melhor os seus alvos de carreira (árvore vazia 6%, 35 nós 54%). Em troca, o boss vira 78% das mortes e as batalhas simples quase nunca matam (1%).
-3. **Endgame com os 24 decks prontos, C ajustada com teto 6:** 24–34% nos níveis 1–5, 6–17% nos níveis 6–12 e 25% no 13. Hoje fica entre 18% e 47%. Fica mais difícil, mas não impossível. Na C ajustada, 41% das runs morrem no mapa 1, contra 15% hoje.
+3. **Endgame com os 24 decks prontos, C ajustada com teto 6:** 24–34% nos níveis 1–5, 6–17% nos níveis 6–12 e 19–24% nos níveis 13–18 (média de 20%). Hoje fica entre 18% e 47% (média de 31%). Fica mais difícil, mas não impossível. Na C ajustada, 41% das runs morrem no mapa 1, contra 15% hoje.
 4. **Os decks custom são muito mais fortes que os prontos:** 66% a 89% na C ajustada com teto 6 (níveis 1–12) e 79% a 93% hoje. Se o endgame é feito para deck custom, ele está fácil, tanto hoje quanto na C ajustada. É o caso que você previu: "podemos ver que devemos deixar até o jogo mais difícil".
 5. **Heróis:** o deck com 16 heróis e o com 4 Shoguns são os 2 mais fortes. Os números de heróis × sem heróis e da regra de 1 cópia (seção 6) vêm da medição com cap300 e precisam ser confirmados no endgame corrigido. A comparação entre os decks deve se manter.
 
@@ -110,14 +110,18 @@ A C ajustada fica mais perto dos alvos da carreira. Ela é mais fácil no começ
 | 10 | 18 | **6** | 76 | 61 |
 | 11 | 23 | 9 | 87 | 71 |
 | 12 | 35 | 16 | 91 | 78 |
-| 13 | 43 | 25 (parcial) | 92 | rodando |
-| 14–18 | 47 · 39 · 42 · 36 · 31 | rodando | 88 · 87 · 92 · 89 · 86 | rodando |
-| **Média 1–12** | **27** | **19** | **86** | **79** |
+| 13 | 43 | 24 | 92 | 83 |
+| 14 | 47 | 22 | 88 | 87 |
+| 15 | 39 | 24 | 87 | 84 |
+| 16 | 42 | 21 | 92 | 89 |
+| 17 | 36 | 19 | 84 | 84 |
+| 18 | 31 | 20 | 86 | 78 |
+| **Média 1–18** | **31** | **20** | **87** | **81** |
 
 | Onde morrem (prontos) | Simples | Elite | Ordem | Boss | Mapa 1 | Mapa 2 | Mapa 3 (% das runs) |
 |---|---|---|---|---|---|---|---|
 | Hoje | 21 | 33 | 26 | 19 | 15 | 28 | 26 |
-| C ajustada, teto 6 (níveis 1–13) | 4 | 33 | 12 | **51** | **41** | 27 | 13 |
+| C ajustada, teto 6 (níveis 1–13, parcial) | 4 | 33 | 12 | **51** | **41** | 27 | 13 |
 
 Na C ajustada, o boss vira o muro também no endgame. Ainda assim, o mapa 1 concentra as mortes, e o boss do mapa 1 continua sendo o ponto mais duro.
 
@@ -164,8 +168,8 @@ O que já dá para dizer:
 
 | # | Decisão | Situação |
 |---|---|---|
-| 1 | Adotar a C ajustada (b1 0,9) | A carreira melhora (1ª vitória na run 12, ≈ 5 h). O endgame com deck pronto cai de 27% para 19% (níveis 1–12), sem ficar impossível. Bom candidato |
-| 2 | Endgame com deck custom | Fácil hoje (86%) e na C ajustada (79%). Se o endgame é para deck custom, ele precisa endurecer, mas de um jeito que não esmague os prontos (19%). Exemplo: desafios que pesam mais em níveis altos. Isso fica para depois das variantes de escala |
+| 1 | Adotar a C ajustada (b1 0,9) | A carreira melhora (1ª vitória na run 12, ≈ 5 h). O endgame com deck pronto cai de 31% para 20% (média dos 18 níveis), sem ficar impossível. Bom candidato |
+| 2 | Endgame com deck custom | Fácil hoje (87%) e na C ajustada (81%). Se o endgame é para deck custom, ele precisa endurecer, mas de um jeito que não esmague os prontos (20%). Exemplo: desafios que pesam mais em níveis altos. Isso fica para depois das variantes de escala |
 | 3 | Teto da escala | Aguardando as variantes corrigidas |
 | 4 | Simples que derruba | Continua sem solução por força (1% das mortes no jogo base). Segue a opção 3 da rodada 2: perigo por mecanismo |
 | 5 | Heróis | Os decks com herói são os mais fortes (+9 a +14). Isso é coerente com a ideia de raridade Lendária e 1 cópia, que segue em espera |
