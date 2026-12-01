@@ -6,7 +6,7 @@
 #   simples ≤ elite ≤ ordem ≤ boss em cada mapa · diagonal · mapas 1–2 com desafio (elite/ordem perdem algumas lutas) ·
 #   true boss > boss final normal · árvore vazia (0 nós) entre 3% e 10% de vitória.
 # Alvos do endgame (escala cheia; teto de árvore por nível, método e9):
-#   24 prontos (12 medidos + 12 interpolados): média ≥ 10% e cada nível ≥ 5% · custom de jogador: média 40–60% · melhor custom meta: 70–80%.
+#   24 prontos (12 medidos + 12 interpolados): média ≥ 10% e cada nível ≥ 5% · custom de jogador: média 35–60% · melhor custom meta: 70–80%.
 import json,os,sys,subprocess,random,collections,concurrent.futures as cf,time,glob
 R='/home/user/Reposit-rio-GJ';os.chdir(R)
 OUT='balance/out/otim4';os.makedirs(OUT,exist_ok=True)
@@ -105,7 +105,7 @@ def score(m,detail=False):
   T['trueboss']=gap(Lr(3,'boss')+10,Lr(3,'trueboss'),3) if m.get('N3_trueboss',0)>=20 else 0
   T['arvore_vazia']=band(m['B3n0'],3,10,1.5)
   T['prontos']=gap(10,m['Ep'],1.5)+sum(gap(5,m[f'Ep{lv}'],1.5) for lv in LEVELS)
-  T['custom_jogador']=band(m['Ejog'],40,60,3)
+  T['custom_jogador']=band(m['Ejog'],35,60,3)  # 35–60% (Carlos, 01/12: afrouxado de 40–60)
   T['custom_meta']=band(m['Emeta_max'],70,80,3)
   return (sum(T.values()),T) if detail else sum(T.values())
 LO=[0.45,1.0,1.0,1.0,1.0,0.3,0.6,1.0];HI=[0.85,1.3,1.3,1.8,1.2,0.7,1.0,1.6]
