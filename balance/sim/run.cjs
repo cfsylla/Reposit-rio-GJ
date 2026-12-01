@@ -200,6 +200,7 @@ function playRun(deck, seed, pol, opt) {
 
   const rnd = G.rng(seed ^ 0x5eed);
   const rec = { deck, seed, policy: pol, fights: [], events: [], spent: {}, goldIn: 0, nodes: [], treeBought: [], result: null };
+  rec._d0 = (P.profile && P.profile.diamonds) || 0; // diamantes (01/12): saldo do perfil no início da run
   // RELÍQUIAS (Carlos 08/11, só medição): GJ_NO_RELICS=1 joga sem relíquias; GJ_FORCE_RELIC=id começa com a relíquia equipada; GJ_START_GOLD=n ouro extra no início
   if (process.env.GJ_NO_RELICS === '1') { s.artifacts = []; s.reserve = []; s.bag = null; G.ensureBag(s); }
   if (process.env.GJ_FORCE_RELIC && !s.artifacts.includes(process.env.GJ_FORCE_RELIC)) { const F = process.env.GJ_FORCE_RELIC, items = G.packBag([...s.artifacts, F], s);
@@ -294,6 +295,11 @@ function bossLab(s, node, pol, rec, dt) {
   }
 }
 function finalize(s, rec) {
+  { // diamantes (01/12): fórmula do jogo (game-0 earned: nós completados/2 + elites + 3×bosses + bônus) e o que a árvore converteu em diamantes
+    const m = s.meta, won = rec.fights.filter(f => f.result === 'win' && !f.event);
+    const run = m ? Math.floor((m.completed?.length || 0) / 2) + (m.elites || 0) + 3 * (m.bosses || 0) + (m.bonusDiamonds || 0)
+      : Math.floor(rec.nodes.length / 2) + won.filter(f => f.type === 'elite').length + 3 * won.filter(f => f.type === 'boss').length;
+    rec.diamonds = { run, perfil: ((P.profile && P.profile.diamonds) || 0) - (rec._d0 || 0), fonte: m ? 'meta' : 'registro' }; }
   if (s.challenges) { rec.challenges = s.challenges; rec.challengeLevel = s.challengeLevel; rec.insignia = s.meta?.insignia || 0; }
   if (s.lgLost) rec.lgLost = s.lgLost; if (s.crCurses) rec.crCurses = s.crCurses; if (s.adv) rec.advUse = { second: s.adv.second ? 1 : 0, trophies: s.adv.trophies?.length || 0, clean: s.adv.clean || 0, flex: Object.keys(s.adv.flex || {}).length, cleanse: s.adv.cleanse?.length || 0 };
   if (Tree.level) { rec.treeXp = Tree.profile().totalXp; rec.treeLevel = Tree.level(); }
