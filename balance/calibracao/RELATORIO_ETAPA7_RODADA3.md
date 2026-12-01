@@ -4,14 +4,13 @@ Nada foi alterado no jogo real. Tudo rodou na cópia de teste (`game_v65_teste`)
 
 ## 1. Resumo
 
-1. **Com os 24 decks prontos, o endgame da C ajustada fica quase impossível a partir do nível 7** (≤ 2% de vitória), com qualquer escala. A escala por desafio não é a causa: mesmo sem ela, a média é de 9%.
-2. **Os decks custom são de 6 a 10 vezes mais fortes que os prontos.** Na C ajustada com escala cheia, os 6 custom vencem de 33% a 50% (média dos 18 níveis), contra 5% dos prontos. O endgame da C ajustada é jogável com deck custom e quase impossível com deck pronto.
-3. **Teto da escala: recomendo teto 6.** A escala soma 1% por desafio até 6 desafios (6%) e para aí. Com ele, a média dos decks custom fica ≥ 24% em todos os níveis (escala cheia: cai a 4% no nível 18).
-4. **A 1ª vitória chega antes na C ajustada:** run 12 (≈ 5 h de jogo, 20 nós) contra a run 16 (≈ 6 h, 21 nós) de hoje. Nesse momento o jogador acumulou cerca de 400 💎, o preço de um deck custom forte (260–440).
-5. **Problemas que continuam:**
-   - as batalhas simples quase nunca matam (1% das mortes no jogo base);
-   - no endgame com deck pronto, 75% das runs morrem no mapa 1, porque o boss do mapa 1 vence 46% das lutas.
-6. **Herói com a regra nova (1 cópia):** ganho pequeno, de +3 a +6 pontos, dentro da margem. O deck com 16 heróis é o mais forte de todos (73% sem escala, 50% com escala cheia).
+> **Correção (09:45 UTC):** a 1ª versão deste relatório tinha um erro meu. No endgame, usei a árvore travada em cap300 em todos os níveis. O método validado (e9) aumenta o teto com o nível: cap300 no nível 1, árvore cheia a partir do 14. O endgame foi refeito com o teto certo (`rodada3b.py`), e o "hoje" refeito bate exatamente com a medição antiga nos 10 decks em comum. **Jogo base, carreira, diamantes da carreira e decks custom não mudam.** Do endgame corrigido já saiu "hoje" completo e a C ajustada com teto 6 até o nível 13. As outras variantes de escala seguem rodando, e a recomendação de teto fica para quando terminarem.
+
+1. **A 1ª vitória chega antes na C ajustada:** run 12 (≈ 5 h de jogo, 20 nós), contra a run 16 (≈ 6 h, 21 nós) de hoje. Nesse momento o jogador acumulou cerca de 400 💎, o preço de um deck custom forte (260–440).
+2. **Jogo base:** a C ajustada bate melhor os seus alvos de carreira (árvore vazia 6%, 35 nós 54%). Em troca, o boss vira 78% das mortes e as batalhas simples quase nunca matam (1%).
+3. **Endgame com os 24 decks prontos, C ajustada com teto 6:** 24–34% nos níveis 1–5, 6–17% nos níveis 6–12 e 25% no 13. Hoje fica entre 18% e 47%. Fica mais difícil, mas não impossível. Na C ajustada, 41% das runs morrem no mapa 1, contra 15% hoje.
+4. **Os decks custom são muito mais fortes que os prontos:** 66% a 89% na C ajustada com teto 6 (níveis 1–12) e 79% a 93% hoje. Se o endgame é feito para deck custom, ele está fácil, tanto hoje quanto na C ajustada. É o caso que você previu: "podemos ver que devemos deixar até o jogo mais difícil".
+5. **Heróis:** o deck com 16 heróis e o com 4 Shoguns são os 2 mais fortes. Os números de heróis × sem heróis e da regra de 1 cópia (seção 6) vêm da medição com cap300 e precisam ser confirmados no endgame corrigido. A comparação entre os decks deve se manter.
 
 ## 2. O que rodou
 
@@ -93,122 +92,91 @@ Comparando com os seus alvos do jogo base:
 
 A C ajustada fica mais perto dos alvos da carreira. Ela é mais fácil no começo (o jogador avança mais nas primeiras runs, ganha mais XP e a árvore cresce mais rápido) e mais dura no meio. Hoje fica fácil demais no fim.
 
-## 5. Endgame com os 24 decks prontos (% de vitória por nível, 360 runs por nível, ±5)
+## 5. Endgame corrigido (teto de árvore por nível), % de vitória
 
-| Nível | Hoje* | Sem escala | Teto 3 | Teto 6 | Teto 9 | Escala cheia |
-|---|---|---|---|---|---|---|
-| 1–3 | 32 | 24 | 21 | 21 | 21 | 21 |
-| 4–6 | 31 | 17 | 11 | 9 | 9 | 9 |
-| 7–9 | 23 | 5 | 3 | 1 | 2 | 2 |
-| 10–12 | 26 | 2 | 1 | 0 | 0 | 0 |
-| 13–15 | 45 | 2 | 1 | 0 | 0 | 0 |
-| 16–18 | 37 | 2 | 1 | 1 | 0 | 0 |
-| **Média** | 32 | 9 | 6 | 5 | 5 | 5 |
+24 decks prontos: 360 runs por nível (±5). 6 custom: 90 runs por nível (±10).
 
-\* Hoje: medição antiga com 10 decks. A medição com 24 decks e custom está rodando e entra na versão final.
+| Nível | Hoje, prontos | C teto 6, prontos | Hoje, custom | C teto 6, custom |
+|---|---|---|---|---|
+| 1 | 26 | 24 | 87 | 86 |
+| 2 | 32 | 30 | 90 | 94 |
+| 3 | 32 | 34 | 88 | 92 |
+| 4 | 22 | 25 | 86 | 84 |
+| 5 | 33 | 26 | 87 | 81 |
+| 6 | 32 | 17 | 90 | 73 |
+| 7 | 22 | 12 | 87 | 76 |
+| 8 | 25 | 15 | 81 | 76 |
+| 9 | 23 | 12 | 80 | 74 |
+| 10 | 18 | **6** | 76 | 61 |
+| 11 | 23 | 9 | 87 | 71 |
+| 12 | 35 | 16 | 91 | 78 |
+| 13 | 43 | 25 (parcial) | 92 | rodando |
+| 14–18 | 47 · 39 · 42 · 36 · 31 | rodando | 88 · 87 · 92 · 89 · 86 | rodando |
+| **Média 1–12** | **27** | **19** | **86** | **79** |
 
 | Onde morrem (prontos) | Simples | Elite | Ordem | Boss | Mapa 1 | Mapa 2 | Mapa 3 (% das runs) |
 |---|---|---|---|---|---|---|---|
-| Hoje* | 22 | 34 | 24 | 19 | 15 | 26 | 27 |
-| C, sem escala | 9 | 30 | 14 | 47 | 58 | 24 | 8 |
-| C, teto 6 | 14 | 34 | 17 | 34 | 71 | 17 | 6 |
-| C, escala cheia | 23 | 33 | 17 | 26 | **75** | 14 | 5 |
+| Hoje | 21 | 33 | 26 | 19 | 15 | 28 | 26 |
+| C ajustada, teto 6 (níveis 1–13) | 4 | 33 | 12 | **51** | **41** | 27 | 13 |
 
-Com deck pronto, a C ajustada barra o endgame já no mapa 1. O boss do mapa 1 perde 46% das lutas no endgame, contra 31% no jogo base. Os desafios do endgame (reforços, elites a mais, fadiga, comandantes) se somam ao boss, e o b1 = 0,9 não basta. O melhor deck pronto (fireline) vence 15% com escala cheia; 18 dos 24 ficam em 6% ou menos.
+Na C ajustada, o boss vira o muro também no endgame. Ainda assim, o mapa 1 concentra as mortes, e o boss do mapa 1 continua sendo o ponto mais duro.
+
+| Diamantes no endgame (prontos) | 💎 por run |
+|---|---|
+| Hoje | 53 |
+| C ajustada, teto 6 | 40 |
 
 ## 6. Decks custom
 
-Montados pela busca automática com as regras de deck: 20 cartas, até 4 cópias, relíquia inicial escolhida entre as 43. Todos ficaram em 5 personagens × 4 cópias, o "deck meta" que você descreveu.
+Montados pela busca automática com as regras de deck: 20 cartas, até 4 cópias, relíquia inicial entre as 43. Todos ficaram em 5 personagens × 4 cópias, o "deck meta" que você descreveu. A nota da busca foi medida no nível 6 com cap300. Isso não muda os decks, só o número que serviu para escolhê-los.
 
-| Deck | Tema | Cartas | Relíquia | Custo |
-|---|---|---|---|---|
-| custom1 | Heróis | feline_swordsman, hero_darkelf, hero_fairy, hero_ib_shogun, hero_meowri (×4) | banner | 440 💎 |
-| custom2 | Impulsive | archer, cannoneer, elf_halberdier, hero_ib_shogun, mountain_troll (×4) | chain | 400 💎 |
-| custom3 | Verdant Covenant | bear_druid, dark_elf_archer, eagle_druid, gladiator, ranger (×4) | laststand | 340 💎 |
-| custom4 | Devastator | elf_halberdier, feline_swordsman, orc_berserker, orc_fighter, viking (×4) | laststand | 260 💎 |
-| custom5 | Sentinel | dark_elf_warrior, gladiator, pirate_admiral, shaman, shaolin (×4) | quickstart | 340 💎 |
-| custom6 | Orc | bear_druid, orc_berserker, orc_fighter, warrior, woodland_scout (×4) | hourglass | 300 💎 |
-| custom3_h1 | custom3 − 1 gladiator + Hart Lord ×1 | regra nova: 1 herói, 1 cópia | laststand | – |
-| custom4_h1 | custom4 − 1 elf_halberdier + Troll King ×1 | regra nova | laststand | – |
-
-### Vitória média nos 18 níveis (270 runs por deck)
-
-| Deck | Sem escala | Teto 3 | Teto 6 | Teto 9 | Escala cheia |
-|---|---|---|---|---|---|
-| 24 prontos (média) | 9 | 6 | 5 | 5 | 5 |
-| custom1 (16 heróis) | 73 | 68 | 64 | 57 | 50 |
-| custom2 (4 heróis) | 70 | 61 | 57 | 53 | 50 |
-| custom3 | 66 | 57 | 50 | 46 | 45 |
-| custom4 | 52 | 50 | 44 | 37 | 34 |
-| custom5 | 53 | 45 | 42 | 37 | 34 |
-| custom6 | 50 | 46 | 38 | 36 | 33 |
-| custom3_h1 (1 herói) | 69 | 61 | 53 | 47 | 42 |
-| custom4_h1 (1 herói) | 58 | 47 | 49 | 44 | 39 |
+| Deck | Tema | Cartas (×4) | Relíquia | Custo | Hoje (níveis 1–18) | C teto 6 (níveis 1–12) |
+|---|---|---|---|---|---|---|
+| custom1 | Heróis | feline_swordsman, hero_darkelf, hero_fairy, hero_ib_shogun, hero_meowri | banner | 440 💎 | 93 | 87 |
+| custom2 | Impulsive | archer, cannoneer, elf_halberdier, hero_ib_shogun, mountain_troll | chain | 400 💎 | 93 | 89 |
+| custom3 | Verdant Covenant | bear_druid, dark_elf_archer, eagle_druid, gladiator, ranger | laststand | 340 💎 | 90 | 82 |
+| custom4 | Devastator | elf_halberdier, feline_swordsman, orc_berserker, orc_fighter, viking | laststand | 260 💎 | 84 | 76 |
+| custom5 | Sentinel | dark_elf_warrior, gladiator, pirate_admiral, shaman, shaolin | quickstart | 340 💎 | 79 | 73 |
+| custom6 | Orc | bear_druid, orc_berserker, orc_fighter, warrior, woodland_scout | hourglass | 300 💎 | 82 | 66 |
+| 24 prontos (média) | – | – | – | – | 31 | 19 |
 
 **Heróis × sem heróis:**
 
 | Comparação | Resultado |
 |---|---|
-| Com herói (custom1–2) × sem herói (custom3–6) | Os dois com herói são os mais fortes: +16 pontos sem escala e +14 com escala cheia, na média |
-| Regra nova, 1 cópia (custom3/4 × _h1) | Muda +3 a +6 pontos sem escala e −3 a +5 com escala cheia, dentro da margem (±6). Com 1 cópia, o herói deixa de decidir |
+| Com herói (custom1–2) × sem herói (custom3–6), C teto 6 | 88% × 74% (+14 pontos) |
+| Com herói × sem herói, hoje | 93% × 84% (+9 pontos) |
+| Regra nova de 1 cópia (custom3/4 + 1 herói), medição com cap300 | +3 a +6 pontos, dentro da margem. Será refeita no endgame corrigido (está na fila) |
 
-Os heróis são fortes, mas não quebram o jogo: o deck com 16 heróis fica 5 a 7 pontos acima do melhor sem herói. A regra de 1 cópia praticamente zera essa vantagem. Isso abre espaço para a passiva de 6 personagens.
+## 7. Escala por desafio: teto
 
-## 7. Escala por desafio: qual teto e quando
+**A recomendação fica para quando as variantes corrigidas terminarem.** Já rodou o teto 6 até o nível 13; faltam a escala cheia, sem escala, teto 9 e teto 3, nessa ordem, cerca de 1 h cada.
 
-% de vitória, média dos 6 decks custom (90 runs por nível, ±10):
+O que já dá para dizer:
 
-| Nível | Sem escala | Teto 3 | **Teto 6** | Teto 9 | Escala cheia |
-|---|---|---|---|---|---|
-| 1 | 90 | 86 | 86 | 86 | 86 |
-| 3 | 83 | 77 | 77 | 77 | 77 |
-| 6 | 78 | 66 | 61 | 61 | 61 |
-| 9 | 54 | 48 | 43 | 34 | 34 |
-| 12 | 37 | 31 | 30 | 22 | 23 |
-| 13 | 44 | 37 | **24** | 17 | 13 |
-| 15 | 49 | 47 | 37 | 21 | 13 |
-| 18 | 39 | 32 | **24** | 18 | **4** |
-| Menor nível | 37 | 31 | **24** | 17 | 4 |
-
-**Recomendação: teto 6.** A escala soma 1% de força por desafio, até 6 desafios (+6%), e congela a partir do nível 6.
-
-| Critério | Teto 6 |
+| Ponto | Situação |
 |---|---|
-| "Manter o desafio no começo do endgame" | A escala não decide o começo: nos níveis 1–3 ela só vale 1–3%, e todas as variantes dão o mesmo resultado. O começo é decidido pela C ajustada e pelos desafios |
-| "Não pode ser impossível" | Nenhum nível abaixo de 24% (média custom). Com escala cheia, os níveis 13–18 caem para 4–19%, e os custom sem herói chegam a 0% no nível 18 |
-| Curva | 86% no nível 1 → 61% no 6 → 43% no 9 → 24–37% de 12 a 18. Cai como uma rampa, sem desabar |
-| Teto 9 | Fica entre teto 6 e cheia; o menor nível é 17%. Serve se você quiser o fim mais duro |
+| Começo do endgame | A escala não decide o começo: nos níveis 1–3 ela vale só 1–3%, e todas as variantes dão o mesmo resultado. O desafio do começo vem do nível de força e dos desafios |
+| C teto 6 | Nenhum nível abaixo de 6% com deck pronto (o mínimo é o nível 10) e nenhum abaixo de 61% com custom. Não fica impossível |
+| Peso da escala | Na medição com cap300, sem escala e escala cheia diferiam cerca de 4 pontos com deck pronto e até 23 com custom. Esse sentido deve se manter, mas o tamanho será medido de novo |
 
-Com decks prontos, nenhum teto salva o endgame: tudo fica ≤ 2% a partir do nível 7.
+## 8. O que você precisa decidir
 
-## 8. Diamantes
-
-| Endgame (prontos) | 💎 por run (média) | Vitória | Derrota | Runs para um custom de 300–440 💎 |
-|---|---|---|---|---|
-| Sem escala | 31 | 73 | 27 | 10–14 |
-| Teto 6 | 24 | 72 | 21 | 12–18 |
-| Escala cheia | 21 | 72 | 18 | 14–21 |
-
-O jogador chega à 1ª vitória com cerca de 400 💎 acumulados: dá para comprar 1 deck custom inteiro na hora em que o endgame abre. Como o custo supõe comprar as 20 cartas na loja pelo preço da raridade, boosters e cartas que o jogador já tem baixam esse valor.
-
-## 9. O que você precisa decidir
-
-| # | Decisão | Opções |
+| # | Decisão | Situação |
 |---|---|---|
-| 1 | Endgame com deck pronto | **(a)** Aceitar: o endgame é feito para deck custom (prontos ≈ 0% a partir do nível 7). **(b)** Aliviar os desafios do endgame ou o boss do mapa 1 *só no endgame*, para os prontos chegarem a 15–25% |
-| 2 | Teto da escala | **Teto 6** (recomendo) ou teto 9 (fim mais duro) |
-| 3 | Jogo base da C ajustada | Começo mais fácil (1 mapa/0 nós: 31% contra 15%) e meio mais duro (2 mapas/15 nós: 30% contra 58%). Na carreira, bate os alvos melhor que hoje |
-| 4 | Simples que derruba | Continua sem solução por força (1% das mortes). Segue a opção 3 da rodada 2: perigo por mecanismo |
-| 5 | Heróis | A regra de 1 cópia neutraliza a vantagem. Isso abre espaço para a ideia da passiva de 6 personagens, que continua em espera |
-
-**Minha recomendação:** C ajustada + teto 6, com a decisão 1(b) testada numa próxima rodada curta. A decisão 1(b) é aliviar só o boss do mapa 1 no endgame, com um b1 próprio do endgame entre 0,7 e 0,8. Pela grade da alavanca 7, isso tira a maioria das mortes do mapa 1 sem mexer no jogo base.
+| 1 | Adotar a C ajustada (b1 0,9) | A carreira melhora (1ª vitória na run 12, ≈ 5 h). O endgame com deck pronto cai de 27% para 19% (níveis 1–12), sem ficar impossível. Bom candidato |
+| 2 | Endgame com deck custom | Fácil hoje (86%) e na C ajustada (79%). Se o endgame é para deck custom, ele precisa endurecer, mas de um jeito que não esmague os prontos (19%). Exemplo: desafios que pesam mais em níveis altos. Isso fica para depois das variantes de escala |
+| 3 | Teto da escala | Aguardando as variantes corrigidas |
+| 4 | Simples que derruba | Continua sem solução por força (1% das mortes no jogo base). Segue a opção 3 da rodada 2: perigo por mecanismo |
+| 5 | Heróis | Os decks com herói são os mais fortes (+9 a +14). Isso é coerente com a ideia de raridade Lendária e 1 cópia, que segue em espera |
 
 ## Arquivos
 
-- `rodada3.py`, `rodada3.out`: a rodada completa.
-- `rodada3_tabelas.py`, `rodada3_tabelas.md`: todas as tabelas, incluindo luta a luta no endgame.
+- `rodada3.py`, `rodada3.out`: a rodada (jogo base, carreira; o endgame dela usou cap300 por erro).
+- `rodada3b.py`, `rodada3b.out`: o endgame refeito com o teto de árvore por nível.
+- `rodada3_tabelas.py`: gera as tabelas. `rodada3_tabelas.md`: tabelas da rodada 3 (endgame com cap300). `rodada3b_tabelas.md`: tabelas com o endgame corrigido (parcial).
 - `../custom/busca_decks.py`, `busca.out`, `busca_log.jsonl`, `decks_custom.json`: a busca dos decks custom.
 - `../custom/heroi_regra.py`, `decks_heroi1.json`: os decks com a regra de 1 herói.
 - `otim_b1.py`, `otim_b1_log.jsonl`: a grade da alavanca 7.
 - `matriz_cadj.md`, `matriz_cadj.pdf`: a força de cada luta, hoje × C ajustada.
-- Saídas brutas: `balance/out/r3/`, `custom_busca/`, `custom_heroi1/`, `otim_b1/`.
+- Saídas brutas: `balance/out/r3/`, `balance/out/r3b/` (endgame corrigido), `custom_busca/`, `custom_heroi1/`, `otim_b1/`.
