@@ -18,7 +18,8 @@ function f50(k,r){const row=M.f50?.[TYPES[r]];if(!row)return 1;const xs=row.k,ys
 function value(s){const k=fightIndex(s),r=rank(s.current),t=M.tree?interp(M.tree.nodes,M.tree.gain,nodes()):1;
  /* variante 2 (30/11): M.kt = nível por tipo [simples, elite, ordem, boss], crescente; g vira só o degrau entre mapas */
  /* alavanca 7 (30/11): M.b1 suaviza só o boss do mapa 1 (≤ 1, nunca acima do boss do mapa 2) */
- if(M.kt)return f50(k,r)*M.kt[r]*(r===3&&k<=9?Math.min(1,M.b1||1):1)*Math.pow(M.g,(k-1)/9)*Math.pow(t,M.alpha);
+ /* alavanca 8 (01/12): M.b3 reforça só o boss do mapa 3 (≥ 1), para ficar acima do boss do mapa 2 */
+ if(M.kt)return f50(k,r)*M.kt[r]*(r===3&&k<=9?Math.min(1,M.b1||1):1)*(r===3&&k>=19?Math.max(1,M.b3||1):1)*Math.pow(M.g,(k-1)/9)*Math.pow(t,M.alpha);
  return f50(k,r)*M.k*Math.pow(M.g,r+(k-1)/9)*(r===3?M.W:1)*Math.pow(t,M.alpha);}
 const power0=A.power;
 A.power=function(s){if(!M.on||!s||s.training||s.tutorialReplay||s.raid||!s.current)return power0(s);
