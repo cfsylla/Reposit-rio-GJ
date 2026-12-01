@@ -1,0 +1,57 @@
+{
+ "note": "Regra de herói em validação (01/12): Lendário, máx. 1 herói por deck, 1 cópia. Custo sem o herói (preço da Lendária a definir).",
+ "decks": [
+  {
+   "id": "custom1L",
+   "tema": "Meowri/heróis revisado (1 herói Lendário)",
+   "base": "custom1",
+   "counts": {
+    "feline_swordsman": 4,
+    "hero_darkelf": 1,
+    "dark_elf_noble": 4,
+    "blackfang_guardian": 4,
+    "dark_elf_archer": 4,
+    "dark_elf_mage": 3
+   },
+   "startRelic": "banner",
+   "fit": 21.5625,
+   "win_nivel6": 56.25,
+   "custo_sem_heroi": 305,
+   "herois": 1
+  },
+  {
+   "id": "custom2L",
+   "tema": "Impulsive revisado (1 herói Lendário)",
+   "base": "custom2",
+   "counts": {
+    "archer": 4,
+    "cannoneer": 4,
+    "elf_halberdier": 4,
+    "mountain_troll": 4,
+    "hero_ib_shogun": 1,
+    "elf_archer": 3
+   },
+   "startRelic": "chain",
+   "fit": 24.9375,
+   "win_nivel6": 81.25,
+   "custo_sem_heroi": 345,
+   "herois": 1
+  },
+  {
+   "id": "jog6L",
+   "tema": "Legends of the East com 1 Shogun (jogador)",
+   "base": "jog6",
+   "counts": {
+    "hero_ib_shogun": 1,
+    "samurai": 4,
+    "shinobi": 4,
+    "ronin": 4,
+    "fighter": 4,
+    "kinoichi": 3
+   },
+   "startRelic": "honor",
+   "custo_sem_heroi": 265,
+   "herois": 1
+  }
+ ]
+}

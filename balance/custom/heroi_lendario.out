@@ -3,3 +3,9 @@
 11:26 custom1L 19.69 44 {'hero_ib_shogun': 1, 'martial_artist': 4, 'shaolin': 4, 'shinobi': 4, 'kinoichi': 4, 'samurai': 3} banner
 11:26 custom1L 17.88 19 {'feline_swordsman': 4, 'hero_ib_shogun': 1, 'martial_artist': 4, 'shaolin': 4, 'shinobi': 4, 'kinoichi': 3} banner
 11:26 custom1L 16.5 31 {'feline_swordsman': 4, 'hero_meowri': 1, 'feline_arcanist': 4, 'feline_drummer': 4, 'feline_rogue': 4, 'feline_fighter': 3} banner
+11:39 custom2L 24.94 81 {'archer': 4, 'cannoneer': 4, 'elf_halberdier': 4, 'mountain_troll': 4, 'hero_ib_shogun': 1, 'elf_archer': 3} chain
+11:39 custom2L 24.0 62 {'archer': 4, 'cannoneer': 4, 'elf_halberdier': 4, 'mountain_troll': 4, 'hero_ib_shogun': 1, 'goblin_archer': 3} chain
+11:39 custom2L 23.94 69 {'archer': 4, 'cannoneer': 4, 'elf_halberdier': 4, 'mountain_troll': 4, 'hero_ib_shogun': 1, 'pirate_admiral': 3} chain
+11:39 custom2L 23.94 56 {'archer': 4, 'cannoneer': 4, 'elf_halberdier': 4, 'mountain_troll': 4, 'hero_ib_shogun': 1, 'elf_noble': 3} chain
+11:39 custom2L 23.81 56 {'archer': 4, 'cannoneer': 4, 'elf_halberdier': 4, 'mountain_troll': 4, 'hero_ib_shogun': 1, 'dark_elf_mage': 3} chain
+11:39 decks revisados [('custom1L', {'feline_swordsman': 4, 'hero_darkelf': 1, 'dark_elf_noble': 4, 'blackfang_guardian': 4, 'dark_elf_archer': 4, 'dark_elf_mage': 3}, 'banner'), ('custom2L', {'archer': 4, 'cannoneer': 4, 'elf_halberdier': 4, 'mountain_troll': 4, 'hero_ib_shogun': 1, 'elf_archer': 3}, 'chain'), ('jog6L', {'hero_ib_shogun': 1, 'samurai': 4, 'shinobi': 4, 'ronin': 4, 'fighter': 4, 'kinoichi': 3}, 'honor')]
