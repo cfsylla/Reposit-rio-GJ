@@ -1,0 +1,26 @@
+{
+ "derrota mapa 1": {
+  "n": 25,
+  "mediana": 13.0,
+  "min": 4.7,
+  "max": 52.7
+ },
+ "derrota mapa 2": {
+  "n": 6,
+  "mediana": 22.7,
+  "min": 13.6,
+  "max": 37.3
+ },
+ "derrota mapa 3": {
+  "n": 2,
+  "mediana": 47.6,
+  "min": 32.7,
+  "max": 62.5
+ },
+ "vit\u00f3ria": {
+  "n": 5,
+  "mediana": 35.9,
+  "min": 4.5,
+  "max": 38.2
+ }
+}
