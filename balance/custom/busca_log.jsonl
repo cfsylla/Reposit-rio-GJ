@@ -1,0 +1,14 @@
+{"key": "precision|cavalier,duelist,hero_ib_wayfarer,musketeer,swordsman", "cards": ["cavalier", "duelist", "hero_ib_wayfarer", "musketeer", "swordsman"], "relic": "precision", "fit": 23.4375, "win": 62.5}
+{"key": "banner|cavalier,duelist,hero_ib_marshal,lancer,warrior", "cards": ["cavalier", "duelist", "hero_ib_marshal", "lancer", "warrior"], "relic": "banner", "fit": 13.8125, "win": 12.5}
+{"key": "banner|bastion,gladiator,hero_ib_marshal,lancer,warrior", "cards": ["bastion", "gladiator", "hero_ib_marshal", "lancer", "warrior"], "relic": "banner", "fit": 17.8125, "win": 18.75}
+{"key": "banner|goblin_bomber,kinoichi,lancer,martial_artist,miner", "cards": ["goblin_bomber", "kinoichi", "lancer", "martial_artist", "miner"], "relic": "banner", "fit": 9.9375, "win": 0.0}
+{"key": "banner|cannoneer,goblin_bomber,kinoichi,lancer,miner", "cards": ["cannoneer", "goblin_bomber", "kinoichi", "lancer", "miner"], "relic": "banner", "fit": 10.0625, "win": 0.0}
+{"key": "banner|goblin_bomber,kinoichi,lancer,mage,miner", "cards": ["goblin_bomber", "kinoichi", "lancer", "mage", "miner"], "relic": "banner", "fit": 7.8125, "win": 0.0}
+{"key": "precision|fighter,kinoichi,samurai,shaolin,shinobi", "cards": ["fighter", "kinoichi", "samurai", "shaolin", "shinobi"], "relic": "precision", "fit": 9.6875, "win": 0.0}
+{"key": "precision|hero_ib_shogun,kinoichi,martial_artist,omnamusha,samurai", "cards": ["hero_ib_shogun", "kinoichi", "martial_artist", "omnamusha", "samurai"], "relic": "precision", "fit": 20.75, "win": 43.75}
+{"key": "precision|fighter,hero_ib_shogun,kinoichi,omnamusha,ronin", "cards": ["fighter", "hero_ib_shogun", "kinoichi", "omnamusha", "ronin"], "relic": "precision", "fit": 16.0625, "win": 25.0}
+{"key": "precision|cowboy,gunner,hero_ib_gunslinger,miner,sheriff", "cards": ["cowboy", "gunner", "hero_ib_gunslinger", "miner", "sheriff"], "relic": "precision", "fit": 13.8125, "win": 12.5}
+{"key": "hourglass|cannoneer,pirate,pirate_admiral,pirate_captain,shackled_pirate", "cards": ["cannoneer", "pirate", "pirate_admiral", "pirate_captain", "shackled_pirate"], "relic": "hourglass", "fit": 15.75, "win": 12.5}
+{"key": "hourglass|cannoneer,hero_ib_piratequeen,pirate_admiral,pirate_captain,shackled_pirate", "cards": ["cannoneer", "hero_ib_piratequeen", "pirate_admiral", "pirate_captain", "shackled_pirate"], "relic": "hourglass", "fit": 23.3125, "win": 50.0}
+{"key": "hourglass|cannoneer,hero_ib_piratequeen,pirate,pirate_admiral,pirate_captain", "cards": ["cannoneer", "hero_ib_piratequeen", "pirate", "pirate_admiral", "pirate_captain"], "relic": "hourglass", "fit": 19.3125, "win": 25.0}
+{"key": "plating|archer,bear_druid,crossbowman,hero_ib_hartlord,ranger", "cards": ["archer", "bear_druid", "crossbowman", "hero_ib_hartlord", "ranger"], "relic": "plating", "fit": 19.9375, "win": 37.5}
