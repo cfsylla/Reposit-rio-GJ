@@ -2,7 +2,7 @@
 # Gera balance/calibracao/matriz_custom.pdf (+ .md). Uso: python3 matriz_custom.py
 import json,glob,re,os
 from reportlab.lib.pagesizes import A4,landscape
-from reportlab.platypus import SimpleDocTemplate,Table,TableStyle,Paragraph,Spacer,PageBreak
+from reportlab.platypus import KeepTogether,SimpleDocTemplate,Table,TableStyle,Paragraph,Spacer,PageBreak
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib import colors
 R='/home/user/Reposit-rio-GJ';os.chdir(R)
@@ -21,13 +21,15 @@ def w(tag,deck,lvs=range(1,19)):
   rs=[json.loads(l) for lv in lvs for f in [f'{O}{tag}/E{lv:02d}_{deck}.jsonl'] if os.path.exists(f) for l in open(f)]
   return 100*sum(r['result']=='victory' for r in rs)/len(rs) if rs else None
 ss=getSampleStyleSheet();H=ss['Heading2'];B=ss['BodyText'];B.fontSize=8.5;B.leading=11
+from reportlab.lib.styles import ParagraphStyle
+SC=ParagraphStyle('sc',parent=B,fontSize=7.5,leading=9)
 def cell_color(v):
   if v is None:return colors.white
   x=max(0,min(1,v/90));return colors.Color(1-0.55*x,1-0.15*x,1-0.55*x)
 def matriz(tag,titulo,lvs=range(1,19),nota=''):
   cw={d:w(tag,d,lvs) for d in CID};pw={d:w(tag,d,lvs) for d in PRE}
   head=['Deck pronto','Vitória']+[f'{d}\n{cw[d]:.0f}%' for d in CID]+['Média\ncustom']
-  rows=[head];sty=[('GRID',(0,0),(-1,-1),0.3,colors.grey),('FONTSIZE',(0,0),(-1,-1),7.5),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dde4ee')),('ALIGN',(1,0),(-1,-1),'CENTER'),('VALIGN',(0,0),(-1,-1),'MIDDLE')]
+  rows=[head];sty=[('GRID',(0,0),(-1,-1),0.3,colors.grey),('FONTSIZE',(0,0),(-1,-1),7.5),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dde4ee')),('ALIGN',(1,0),(-1,-1),'CENTER'),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('TOPPADDING',(0,0),(-1,-1),1.5),('BOTTOMPADDING',(0,0),(-1,-1),1.5)]
   avgc=sum(cw.values())/len(cw)
   for i,p in enumerate(sorted(PRE,key=lambda d:-pw[d])):
     r=[p,f'{pw[p]:.0f}%']
@@ -37,7 +39,7 @@ def matriz(tag,titulo,lvs=range(1,19),nota=''):
   pm=sum(pw.values())/len(pw)
   rows.append(['Média 24 prontos',f'{pm:.0f}%']+[f'+{cw[c]-pm:.0f}' for c in CID]+[f'+{avgc-pm:.0f}'])
   sty+= [('FONTNAME',(0,len(rows)-1),(-1,len(rows)-1),'Helvetica-Bold'),('BACKGROUND',(0,len(rows)-1),(-1,len(rows)-1),colors.HexColor('#eeeeee'))]
-  t=Table(rows,repeatRows=1);t.setStyle(TableStyle(sty))
+  t=Table(rows,repeatRows=1,colWidths=[88,40]+[50]*len(CID)+[44]);t.setStyle(TableStyle(sty))
   return [Paragraph(titulo,H),Paragraph(nota,B),Spacer(1,4),t],cw,pw
 story=[Paragraph('Matriz deck custom × deck pronto (endgame)',ss['Title']),
 Paragraph('Cada célula = % de vitória do deck custom (coluna) menos % de vitória do deck pronto (linha), em pontos percentuais, no mesmo endgame (mesmos níveis, mesmas seeds). '
@@ -55,20 +57,20 @@ for a,b in[(1,3),(4,6),(7,9),(10,12),(13,15),(16,18)]:
   hp=sum(w('hoje_cheia',d,L) for d in PRE)/len(PRE);hc=sum(w('hoje_cheia',d,L) for d in CID)/len(CID)
   cp=sum(w('cadj_t6',d,L) for d in PRE)/len(PRE);cc=sum(w('cadj_t6',d,L) for d in CID)/len(CID)
   rows.append([f'{a}–{b}',f'{hp:.0f}',f'{hc:.0f}',f'+{hc-hp:.0f}',f'{cp:.0f}',f'{cc:.0f}',f'+{cc-cp:.0f}'])
-t=Table(rows);t.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.3,colors.grey),('FONTSIZE',(0,0),(-1,-1),8.5),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dde4ee')),('ALIGN',(1,0),(-1,-1),'CENTER')]))
+t=Table(rows,colWidths=[50,72,72,58,82,82,58]);t.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.3,colors.grey),('FONTSIZE',(0,0),(-1,-1),8.5),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dde4ee')),('ALIGN',(1,0),(-1,-1),'CENTER')]))
 story+=[t,Spacer(1,6),Paragraph('Leitura: a diferença mostra quanto a dificuldade do endgame teria de subir para o deck custom ficar onde o deck pronto está hoje.',B),PageBreak()]
 # composição dos decks custom
 story.append(Paragraph('4. Composição dos decks custom',H))
 story.append(Paragraph('Todos com 20 cartas: 5 personagens × 4 cópias. Custo = soma do preço de cada carta pela raridade (Comum 10, Rara 15, Épica 20, Ultra rara 25 💎 por cópia). Montados por busca automática (aptidão = lutas vencidas no endgame nível 6). São decks "meta": o topo do que a busca encontrou.'.replace('💎','diamantes'),B))
 for d in CUS:
-  story.append(Spacer(1,6));story.append(Paragraph(f"<b>{d['id']}</b> — tema {d['tema']} · relíquia inicial: <b>{NM.get(d['startRelic'],REL.get(d['startRelic'],{}).get('name',d['startRelic']))}</b> ({d['startRelic']}) · custo {d.get('custo_diamantes')} diamantes · vitória: hoje {cwh[d['id']]:.0f}%, C teto 6 {cw6[d['id']]:.0f}%",B))
+  blk=[Spacer(1,6)];blk.append(Paragraph(f"<b>{d['id']}</b> — tema {d['tema']} · relíquia inicial: <b>{NM.get(d['startRelic'],REL.get(d['startRelic'],{}).get('name',d['startRelic']))}</b> ({d['startRelic']}) · custo {d.get('custo_diamantes')} diamantes · vitória: hoje {cwh[d['id']]:.0f}%, C teto 6 {cw6[d['id']]:.0f}%",B))
   rows=[['Carta','id','Cópias','Raridade','Herói','Traços (facção, classe, atributo)','Custo']]
   for c,n in d['counts'].items():
     p=POOL.get(c,{});r=p.get('rarity',0)
-    rows.append([NM.get(c,c),c,str(n),RAR[r],'sim' if p.get('hero') else '',', '.join(p.get('traits',[])),str(n*PRICE[r])])
-  t=Table(rows);t.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.3,colors.grey),('FONTSIZE',(0,0),(-1,-1),7.5),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dde4ee'))]))
-  story.append(t)
-doc=SimpleDocTemplate('balance/calibracao/matriz_custom.pdf',pagesize=landscape(A4),topMargin=20,bottomMargin=20,leftMargin=24,rightMargin=24)
+    rows.append([Paragraph(NM.get(c,c),SC),Paragraph(c,SC),str(n),RAR[r],'sim' if p.get('hero') else '',Paragraph(', '.join(p.get('traits',[])),SC),str(n*PRICE[r])])
+  t=Table(rows,colWidths=[100,95,38,55,34,165,40],repeatRows=1);t.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.3,colors.grey),('FONTSIZE',(0,0),(-1,-1),7.5),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dde4ee')),('VALIGN',(0,0),(-1,-1),'MIDDLE')]))
+  blk.append(t);story.append(KeepTogether(blk))
+doc=SimpleDocTemplate('balance/calibracao/matriz_custom.pdf',pagesize=A4,topMargin=28,bottomMargin=28,leftMargin=30,rightMargin=30)
 doc.build(story)
 md=['# Matriz custom × pronto (endgame corrigido)','','| Pronto | Hoje | C teto 6 | '+' | '.join(f'{c} (C t6 {cw6[c]:.0f}%)' for c in CID)+' |','|---|---|---|'+'---|'*len(CID)]
 for p in sorted(PRE,key=lambda d:-pw6[d]):md.append(f'| {p} | {pwh[p]:.0f} | {pw6[p]:.0f} | '+' | '.join(f'+{cw6[c]-pw6[p]:.0f}' for c in CID)+' |')
