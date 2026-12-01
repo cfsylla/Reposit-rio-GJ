@@ -273,3 +273,5 @@
 {"key": "honor|cannoneer,feline_drummer,pirate,pirate_captain,shackled_pirate", "cards": ["cannoneer", "feline_drummer", "pirate", "pirate_captain", "shackled_pirate"], "relic": "honor", "fit": 11.5, "win": 6.25}
 {"key": "banner|berserker,orc_berserker,orc_fighter,orc_warrior,woodland_scout", "cards": ["berserker", "orc_berserker", "orc_fighter", "orc_warrior", "woodland_scout"], "relic": "banner", "fit": 20.625, "win": 37.5}
 {"key": "banner|berserker,dark_elf_archer,orc_berserker,orc_warrior,woodland_scout", "cards": ["berserker", "dark_elf_archer", "orc_berserker", "orc_warrior", "woodland_scout"], "relic": "banner", "fit": 8.6875, "win": 6.25}
+{"key": "banner|orc_berserker,orc_fighter,orc_warrior,warrior,woodland_scout", "cards": ["orc_berserker", "orc_fighter", "orc_warrior", "warrior", "woodland_scout"], "relic": "banner", "fit": 21.6875, "win": 50.0}
+{"key": "dormant_sword|orc_berserker,orc_fighter,orc_warrior,warrior,woodland_scout", "cards": ["orc_berserker", "orc_fighter", "orc_warrior", "warrior", "woodland_scout"], "relic": "dormant_sword", "fit": 18.5625, "win": 37.5}
