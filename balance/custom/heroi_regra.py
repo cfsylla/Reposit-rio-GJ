@@ -30,7 +30,7 @@ for d in [d for d in C if not d['herois']]:
   say(d['id'],'+',h,'(tira 1 de',c,') aptidão',round(f,2),'sem herói',round(d['fit'],2))
   if len(out)==2:break
 json.dump({'note':'Regra nova de herói (em espera): 1 cópia, 1 herói por deck, sem trait de 6.','decks':out},open('balance/custom/decks_heroi1.json','w'),indent=1)
-while not any('R3_DONE' in l for l in open('balance/calibracao/rodada3.out')):time.sleep(120)
+while not any(('R3_DONE' in l or 'C ajustada, carreira' in l) for l in open('balance/calibracao/rodada3.out')):time.sleep(120)
 EL={};
 for l in open('balance/out/endgame/e9_jobs.txt'):p=l.split();EL[int(p[0][4:])]=p[5:]
 DF=os.path.abspath('balance/custom/decks_heroi1.json');jobs=[]

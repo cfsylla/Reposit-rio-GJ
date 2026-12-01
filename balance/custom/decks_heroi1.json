@@ -1,0 +1,39 @@
+{
+ "note": "Regra nova de her\u00f3i (em espera): 1 c\u00f3pia, 1 her\u00f3i por deck, sem trait de 6.",
+ "decks": [
+  {
+   "id": "custom3_h1",
+   "tema": "Verdant Covenant",
+   "base": "custom3",
+   "heroi": "hero_ib_hartlord",
+   "counts": {
+    "bear_druid": 4,
+    "dark_elf_archer": 4,
+    "eagle_druid": 4,
+    "gladiator": 3,
+    "ranger": 4,
+    "hero_ib_hartlord": 1
+   },
+   "startRelic": "laststand",
+   "fit": 24.875,
+   "fit_sem_heroi": 25.625
+  },
+  {
+   "id": "custom4_h1",
+   "tema": "Devastator",
+   "base": "custom4",
+   "heroi": "hero_troll",
+   "counts": {
+    "elf_halberdier": 3,
+    "feline_swordsman": 4,
+    "orc_berserker": 4,
+    "orc_fighter": 4,
+    "viking": 4,
+    "hero_troll": 1
+   },
+   "startRelic": "laststand",
+   "fit": 24.875,
+   "fit_sem_heroi": 25.125
+  }
+ ]
+}

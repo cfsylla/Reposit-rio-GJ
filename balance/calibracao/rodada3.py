@@ -53,6 +53,6 @@ for name,cap in CAPS:
   batch(eg_jobs('cadj_'+name,vf('cadj_'+name,PM,cap),PRE+CUS),'C ajustada, endgame escala '+name)
 batch(career_jobs('cadj',VC),'C ajustada, carreira')
 batch(base_jobs('hoje',VH),'hoje, jogo base')
-batch(eg_jobs('hoje_cheia',VH,PRE+CUS),'hoje, endgame')
 batch(career_jobs('hoje',VH),'hoje, carreira')
+batch(eg_jobs('hoje_cheia',VH,PRE+CUS),'hoje, endgame')
 say('R3_DONE')
