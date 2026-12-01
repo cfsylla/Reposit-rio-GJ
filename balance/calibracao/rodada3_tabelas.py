@@ -1,7 +1,7 @@
 # Rodada 3: gera as tabelas do relatório (markdown) a partir de balance/out/r3. Robusto a dados faltando (marca "–").
 import json,glob,os,math,collections,statistics as st
 R='/home/user/Reposit-rio-GJ';os.chdir(R)
-O='balance/out/r3/';OLD='balance/out/endgame/'
+O='balance/out/r3/';OE=os.environ.get('EG',O);OLD='balance/out/endgame/'
 PRE=[l.strip() for l in open('balance/out/rev1/decks.txt') if l.strip()]
 CUS=json.load(open('balance/custom/decks_custom.json'))['decks']
 H1=json.load(open('balance/custom/decks_heroi1.json'))['decks']
@@ -36,7 +36,7 @@ def deaths(rs):
 def dmap(rs):
   n=len(rs) or 1;c=collections.Counter(r['deathAt']['act'] for r in rs if r['result']!='victory' and r.get('deathAt'))
   return [100*c[a]/n for a in(1,2,3)]
-def eg(tag,lv,decks):return load([f'{O}{tag}/E{lv:02d}_{d}.jsonl' for d in decks])
+def eg(tag,lv,decks):return load([f'{OE}{tag}/E{lv:02d}_{d}.jsonl' for d in decks])
 P=[]
 def pr(*a):P.append(' '.join(str(x) for x in a))
 BASE=['B1n0','B1n5','B2n5','B2n10','B2n15','B3n5','B3n10','B3n15']
@@ -53,7 +53,7 @@ for g in BASE:
 hall=load(O+'hoje/base/B*.jsonl') if hb else load(list(OLDB.values()));call=load(O+'cadj/base/B*.jsonl')
 pr('\nMortes por tipo no jogo base (% das mortes): hoje',{k:round(v) for k,v in deaths(hall).items()},'· C ajustada',{k:round(v) for k,v in deaths(call).items()})
 # endgame por nível e variante
-hh=len(glob.glob(O+'hoje_cheia/E*.jsonl'))>=18*len(PRE)
+hh=len(glob.glob(OE+'hoje_cheia/E*.jsonl'))>=18*len(PRE)
 pr('\n## Endgame: % de vitória por nível, 24 decks prontos (15 seeds = 360 runs por nível, ±5)\n')
 pr('| Nível | Hoje'+('' if hh else ' (antiga, 10 decks)')+' | '+' | '.join(n for _,n in VARS)+' |\n|---|---|'+'---|'*len(VARS))
 EGP={}
@@ -76,7 +76,7 @@ pr('| Deck | Tema | Heróis | Relíquia | Custo (💎) | '+' | '.join(n for _,n 
 pre_avg=[avg([EGP[l][i] for l in EGP]) for i in range(len(VARS))]
 pr('| 24 prontos (média) | – | – | – | – | '+' | '.join(f0(x) for x in pre_avg)+' |')
 for d in CUS+H1:
-  vals=[w(load(f'{O}cadj_{v}/E*_{d["id"]}.jsonl')) for v,_ in VARS]
+  vals=[w(load(f'{OE}cadj_{v}/E*_{d["id"]}.jsonl')) for v,_ in VARS]
   nh=sum(c for k,c in d['counts'].items() if k.startswith('hero'))
   pr(f"| {d['id']} | {d.get('tema','regra 1 herói')} | {nh} | {d['startRelic']} | {d.get('custo_diamantes','–')} | "+' | '.join(f0(x) for x in vals)+' |')
 pr('\n### Decks custom por bloco de nível (escala cheia e teto 6)\n')
@@ -84,11 +84,11 @@ for v,n in [('cheia','escala cheia'),('t6','teto 6')]:
   pr(f'\n{n}:\n\n| Deck | 1–3 | 4–6 | 7–9 | 10–12 | 13–15 | 16–18 |\n|---|---|---|---|---|---|---|')
   for d in [{'id':x} for x in ['_pre']]+CUS+H1:
     ds=PRE if d['id']=='_pre' else [d['id']]
-    pr(f"| {'24 prontos' if d['id']=='_pre' else d['id']} | "+' | '.join(f0(w(load([f'{O}cadj_{v}/E{l:02d}_{x}.jsonl' for l in range(b,b+3) for x in ds]))) for b in(1,4,7,10,13,16))+' |')
+    pr(f"| {'24 prontos' if d['id']=='_pre' else d['id']} | "+' | '.join(f0(w(load([f'{OE}cadj_{v}/E{l:02d}_{x}.jsonl' for l in range(b,b+3) for x in ds]))) for b in(1,4,7,10,13,16))+' |')
 # mortes no endgame
 pr('\n## Onde morrem no endgame (24 decks prontos)\n')
 pr('| Variante | Simples | Elite | Ordem | Raid/Titã | Boss | Mapa 1 | Mapa 2 | Mapa 3 (% das runs) |\n|---|---|---|---|---|---|---|---|---|')
-srcs=[('hoje'+('' if hh else ' (antiga)'),load(O+'hoje_cheia/E*.jsonl') if hh else load(OLD+'e9_ref/A63N*'))]+[(n,load([f'{O}cadj_{v}/E*_{d}.jsonl' for d in PRE])) for v,n in VARS]
+srcs=[('hoje'+('' if hh else ' (antiga)'),load(OE+'hoje_cheia/E*.jsonl') if hh else load(OLD+'e9_ref/A63N*'))]+[(n,load([f'{OE}cadj_{v}/E*_{d}.jsonl' for d in PRE])) for v,n in VARS]
 for n,rs in srcs:
   if not rs:continue
   if n.startswith('hoje') and hh:rs=[r for r in rs if r['deck'] in PRE]
@@ -124,7 +124,7 @@ for a in(1,2,3):
 pr('\n## Diamantes no endgame (ganho de perfil por run, árvore completa)\n')
 pr('| Variante | Média por run (prontos) | Vitória | Derrota | Runs para pagar um deck custom de 300–440 💎 |\n|---|---|---|---|---|')
 for v,n in VARS:
-  rs=load([f'{O}cadj_{v}/E*_{d}.jsonl' for d in PRE]);
+  rs=load([f'{OE}cadj_{v}/E*_{d}.jsonl' for d in PRE]);
   if not rs:continue
   dd=[r['diamonds']['perfil'] for r in rs if r.get('diamonds')];vv=[r['diamonds']['perfil'] for r in rs if r.get('diamonds') and r['result']=='victory'];ll=[r['diamonds']['perfil'] for r in rs if r.get('diamonds') and r['result']!='victory']
   m=st.mean(dd) if dd else None
@@ -158,4 +158,4 @@ for tag,n in[('hoje','Hoje'),('cadj','C ajustada')]:
     if not rr:continue
     SUB.append(f"| {a}–{a+4} | {st.mean(r['nodesBefore'] for r in rr):.1f} | {f0(w(rr))}% | {st.mean((r.get('diamonds') or {}).get('perfil',0) for r in rr):.1f} |")
 P.extend(SUB)
-open('balance/calibracao/rodada3_tabelas.md','w').write('\n'.join(P)+'\n');print('\n'.join(P))
+open(os.environ.get('TAB_OUT','balance/calibracao/rodada3_tabelas.md'),'w').write('\n'.join(P)+'\n');print('\n'.join(P))
