@@ -6,12 +6,22 @@
 #   simples ≤ elite ≤ ordem ≤ boss em cada mapa · diagonal · mapas 1–2 com desafio (elite/ordem perdem algumas lutas) ·
 #   true boss > boss final normal · árvore vazia (0 nós) entre 3% e 10% de vitória.
 # Alvos do endgame (escala cheia; teto de árvore por nível, método e9):
-#   24 prontos (amostra de 12): média ≥ 10% e cada nível ≥ 5% · custom de jogador: média 40–60% · melhor custom meta: 70–80%.
+#   24 prontos (12 medidos + 12 interpolados): média ≥ 10% e cada nível ≥ 5% · custom de jogador: média 40–60% · melhor custom meta: 70–80%.
 import json,os,sys,subprocess,random,collections,concurrent.futures as cf,time,glob
 R='/home/user/Reposit-rio-GJ';os.chdir(R)
 OUT='balance/out/otim4';os.makedirs(OUT,exist_ok=True)
 DATA=json.load(open('balance/calibracao/modelo_dados.json'))
-PRE=['fireline','dark_court','swift','fortress','high_court','corsair','vanguard','centaur_charge','north','blades','balanced','forest_guard']
+# 24 prontos ordenados pela força no endgame de hoje (r3b). Mede-se 1º, 3º, 5º… de cima e 24º, 22º, 20º… de baixo (ideia do Carlos);
+# os não medidos são a média do vizinho de cima e do de baixo.
+RANK=['fireline','astral','dark_court','verdant','swift','meowri_band','fortress','quake','high_court','keen','corsair','arcane','vanguard','dawncrest_choir','centaur_charge','outlaws','north','executioners','blades','goblin_horde','balanced','blackfang_war','forest_guard','greenskins']
+MEAS=[0,2,4,6,8,10,13,15,17,19,21,23];PRE=[RANK[i] for i in MEAS]
+def full24(vals):
+  # vals: dict deck→% (só os medidos). Devolve a média dos 24, com os não medidos interpolados entre vizinhos medidos.
+  out=[]
+  for i,dk in enumerate(RANK):
+    if dk in vals:out.append(vals[dk]);continue
+    up=max(j for j in MEAS if j<i);dn=min(j for j in MEAS if j>i);out.append((vals[RANK[up]]+vals[RANK[dn]])/2)
+  return sum(out)/len(out)
 J={d['id']:d for d in json.load(open('balance/custom/decks_jogadores.json'))['decks']}
 C={d['id']:d for d in json.load(open('balance/custom/decks_custom.json'))['decks']}
 L={d['id']:d for d in json.load(open('balance/custom/decks_lendario.json'))['decks']}
@@ -75,8 +85,8 @@ def metrics(d):
   n=sum(dt.values()) or 1
   for t in['simples','elite','ordem','raid','boss']:m['M_'+t]=100*dt[t]/n
   for (a,t),(c,l) in lr.items():m[f'L{a}_{t}']=100*l/max(1,c);m[f'N{a}_{t}']=c
-  for lv in LEVELS:m[f'Ep{lv}']=w(load([f'{d}/E{lv:02d}_{dk}.jsonl' for dk in PRE]))
-  m['Ep']=w(load([f'{d}/E{lv:02d}_{dk}.jsonl' for lv in LEVELS for dk in PRE]))
+  for lv in LEVELS:m[f'Ep{lv}']=full24({dk:w(load([f'{d}/E{lv:02d}_{dk}.jsonl'])) for dk in PRE})
+  m['Ep']=sum(m[f'Ep{lv}'] for lv in LEVELS)/len(LEVELS)
   for dk in MID+PID:m['E_'+dk]=w(load([f'{d}/E{lv:02d}_{dk}.jsonl' for lv in LEVELS]))
   m['Ejog']=sum(m['E_'+k] for k in PID)/len(PID);m['Emeta_max']=max(m['E_'+k] for k in MID);m['Emeta']=sum(m['E_'+k] for k in MID)/len(MID)
   return m
