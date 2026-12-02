@@ -11,16 +11,20 @@ o5.OUT='balance/out/otim6';os.makedirs(o5.OUT,exist_ok=True)
 LEVELS,PRE,PID,load=o5.LEVELS,o5.PRE,o5.PID,o5.load
 gap,band=o5.gap,o5.band
 NP=4;LO=[0.9,0.9,0.8,0.0];HI=[1.8,1.8,1.4,0.03]
+BANDS={'a':(1,4),'b':(7,10),'c':(13,16)}
 def ladder(d):
   m={};c=collections.defaultdict(lambda:[0,0])
   for lv in LEVELS:
+    bd=[b for b,v in BANDS.items() if lv in v][0]
     for dk in PRE+PID:
       for r in load(f'{d}/E{lv:02d}_{dk}.jsonl'):
         for x in r['fights']:
           if x.get('event'):continue
           a=x['act'];lost=x['result']!='win'
+          tight=any(q['r']!='win' for q in x['rounds'])
           for k in('L',{'boss':'B','elite':'El'}.get(x['type'])):
-            if k:c[(k,a)][0]+=1;c[(k,a)][1]+=lost
+            if k:c[(k,a)][0]+=1;c[(k,a)][1]+=lost;c[(k+bd,a)][0]+=1;c[(k+bd,a)][1]+=lost
+          c[('T'+bd,a)][0]+=1;c[('T'+bd,a)][1]+=tight
   for (k,a),(n,l) in c.items():m[f'{k}{a}']=100*l/max(1,n)
   return m
 def metrics(d):m=o5.metrics(d);m.update(ladder(d));return m
@@ -32,13 +36,18 @@ def score(m):
   # escada: cada mapa mais difícil que o anterior, com folga mínima
   for k,mg,s in(('T',2,2),('L',0.2,0.3),('B',2,1.5),('El',0.2,0.5)):
     T['escada_'+k]=gap(m[k+'1']+mg,m[k+'2'],s)+gap(m[k+'2']+mg,m[k+'3'],s)
+  # (03/12, Carlos) a escada vale dentro de cada faixa de nível (1–4, 7–10, 13–16), não só na média de todos os níveis
+  for b in BANDS:
+    for k,mg,s in(('T',2,3),('L',0.2,0.5),('B',2,3)):
+      T['escada_'+k+b]=gap(m[k+b+'1']+mg,m[k+b+'2'],s)+gap(m[k+b+'2']+mg,m[k+b+'3'],s)
   # sem salto brusco no mapa 3
   T['salto3']=gap(m['T3'],m['T2']+10,2)+gap(m['L3'],2*m['L2'],0.3)
   T['mortes']=gap(15,m['D1'],3)+gap(20,m['D3'],3)
   return sum(T.values()),T
 LOG='balance/calibracao/otim6_log.jsonl';cache={}
+def tdir(t):return 'balance/out/'+t if t.startswith('otim5/') else f'balance/out/otim6/{t}'
 if os.path.exists(LOG):
-  for l in open(LOG):r=json.loads(l);cache[tuple(r['x'])]=r
+  for l in open(LOG):r=json.loads(l);r['m']=metrics(tdir(r['tag']));cache[tuple(r['x'])]=r
 else:
   for l in open('balance/calibracao/otim5_log.jsonl'):
     r=json.loads(l);r['m']=metrics(f'balance/out/otim5/{r["tag"]}');r['tag']='otim5/'+r['tag'];cache[tuple(r['x'])]=r
