@@ -26,13 +26,14 @@ const active=(s,id)=>CH.active(s,id);
 const count=s=>(s&&!s.training&&!s.tutorialReplay&&Array.isArray(s.challenges))?(TUNE.scaleLevel??s.challenges.length):0;
 /* teste (30/11): TUNE.globalCap limita quantos desafios contam na escala geral (vazio = sem teto, como hoje) */const scaleOf=s=>1+(TUNE.globalScale||0)*Math.min(count(s),TUNE.globalCap??Infinity);
 /* teste (01/12): TUNE.mapBoost=[m1,m2,m3] multiplica vida, ataque e defesa dos inimigos por mapa, só no endgame (≥ 1 desafio ativo). Vazio = como hoje. */const mapK=s=>{const mb=TUNE.mapBoost;if(!mb||!count(s))return 1;const a=A?.act?A.act(s):1;return mb[Math.max(0,Math.min(2,(a||1)-1))]||1;};const scaleOf0=scaleOf;
+/* teste (02/12): TUNE.bossBoost / TUNE.eliteBoost multiplicam vida, ataque e defesa de bosses / elites; TUNE.lateScale soma escala por desafio acima de TUNE.lateFrom (padrão 11). Só no endgame (≥ 1 desafio). Vazios = como hoje. */const typeK=s=>{if(!count(s))return 1;const t=s.current?.type;return t==='boss'?(TUNE.bossBoost||1):t==='elite'?(TUNE.eliteBoost||1):1;};const lateK=s=>1+(TUNE.lateScale||0)*Math.max(0,count(s)-(TUNE.lateFrom??11));const extraK=s=>typeK(s)*lateK(s);
 const rand=(s,salt)=>G.rng(((s.seed>>>0)^Math.imul(salt>>>0,0x9e3779b1))>>>0)();
 
 /* 1) Escala geral: inimigos fora de raid (comum, elite, ordem, evento, boss de mapa, forma 1 do True Boss). */
 /* Inimigos Fortalecidos (junta Tropas Resistentes e Ataques Implacáveis): mesmos valores, fora das raids (como antes). */
-const es=CH.enemyStats;CH.enemyStats=function(s,c,st){es(s,c,st);if(active(s,'fortified')){st.hp*=1+TUNE.fortifiedHp;st.atk*=1+TUNE.fortifiedAtk;}const k=scaleOf(s)*mapK(s);if(k!==1){st.hp*=k;st.atk*=k;st.defense*=k;}return st;};
+const es=CH.enemyStats;CH.enemyStats=function(s,c,st){es(s,c,st);if(active(s,'fortified')){st.hp*=1+TUNE.fortifiedHp;st.atk*=1+TUNE.fortifiedAtk;}const k=scaleOf(s)*mapK(s)*extraK(s);if(k!==1){st.hp*=k;st.atk*=k;st.defense*=k;}return st;};
 /* Raids, Titãs e forma 2 do True Boss: fator da raid (vida e dano). */
-if(R?.initialize){const init=R.initialize;R.initialize=function(s,kind,scale,...rest){const k=scaleOf(s)*mapK(s);if(k!==1&&scale){rest[1]=[...(rest[1]||[{source:'raid:'+kind,...scale}]),{source:'challenge:globalScale',hp:k,damage:k}];scale={...scale,hp:scale.hp*k,damage:scale.damage*k,minions:(scale.minions||1)*k};}return init.call(this,s,kind,scale,...rest);};}
+if(R?.initialize){const init=R.initialize;R.initialize=function(s,kind,scale,...rest){const k=scaleOf(s)*mapK(s)*extraK(s);if(k!==1&&scale){rest[1]=[...(rest[1]||[{source:'raid:'+kind,...scale}]),{source:'challenge:globalScale',hp:k,damage:k}];scale={...scale,hp:scale.hp*k,damage:scale.damage*k,minions:(scale.minions||1)*k};}return init.call(this,s,kind,scale,...rest);};}
 
 /* 2) Fadiga da Jornada: debuff fixo nas unidades do jogador (não mexe na árvore). */
 if(T?.stats){const st0=T.stats;T.stats=function(st,c,s,enemy){st=st0(st,c,s,enemy)||st;if(!enemy&&active(s,'fatigue')){const f=1-TUNE.fatigue;st.hp*=f;st.atk*=f;st.defense*=f;st.rate/=f;}return st;};}
