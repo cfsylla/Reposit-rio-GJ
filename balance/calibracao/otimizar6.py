@@ -30,9 +30,10 @@ def ladder(d):
 def metrics(d):m=o5.metrics(d);m.update(ladder(d));return m
 def score(m):
   T=collections.OrderedDict()
-  T['prontos']=gap(10,m['Ep'],1.5)+sum(gap(5,m[f'Ep{lv}'],1.5) for lv in LEVELS)
-  T['jogador']=band(m['Ejog'],35,60,3);T['meta']=band(m['Emeta_max'],70,80,3)
-  T['mapa1']=band(m['T1'],25,35,2)
+  # (03/12, Carlos) na dúvida, o jogo mais difícil é preferível ao mais fácil: passar do alvo para o lado fácil custa ~2× mais que para o difícil
+  T['prontos']=gap(10,m['Ep'],2.2)+sum(gap(5,m[f'Ep{lv}'],2.2) for lv in LEVELS)+gap(m['Ep'],30,1.5)
+  T['jogador']=gap(35,m['Ejog'],4)+gap(m['Ejog'],60,2.5);T['meta']=gap(70,m['Emeta_max'],4)+gap(m['Emeta_max'],80,2.2)
+  T['mapa1']=gap(m['T1'],35,3)+gap(25,m['T1'],2)
   # escada: cada mapa mais difícil que o anterior, com folga mínima
   for k,mg,s in(('T',2,2),('L',0.2,0.3),('B',2,1.5),('El',0.2,0.5)):
     T['escada_'+k]=gap(m[k+'1']+mg,m[k+'2'],s)+gap(m[k+'2']+mg,m[k+'3'],s)
