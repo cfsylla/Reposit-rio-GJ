@@ -135,3 +135,12 @@ Nada rodado ainda.
   - **Derrota na 2ª luta de entrada do mapa 3** (2×3). Nas rodadas 3 a 5, o inimigo tinha 5, 6 e 7 unidades contra 4, 5 e 6 do jogador.
   - Simulador para o mesmo cenário: 20% de vitória, e a camada 2 do mapa 3 é um dos pontos de morte mais comuns.
 - **Padrão das runs 2 e 3:** mapas 1 e 2 fáceis, e um salto de dificuldade na entrada do mapa 3. Vem das barreiras do jogo base: as lutas comuns do mapa 1 ficam abaixo de 1,0 de vida; a entrada do mapa 3 fica em 1,24 a 1,36.
+
+## 03/12/2026: ajuste de dificuldade do endgame (rodada 7)
+- **Carlos escolheu a versão da rodada 7** e pediu a documentação para o ChatGPT: `balance/endgame/pacote_rodada7/INTEGRACAO_CHATGPT_RODADA7.md`.
+- **Valores**, só com ≥ 1 desafio ativo:
+  - escala de +0,5% por desafio (antes +1%);
+  - fator por mapa: 1,10 / 1,12 / 1,15;
+  - boss ×1,025, elite sem mudança;
+  - +1% por desafio acima do 11º.
+- **Rodada 8 descartada.** Ela deixava os níveis 12 a 15 mais fáceis e os níveis 16 a 18 quase impossíveis.
