@@ -18,3 +18,21 @@ Registro dos saves. Save exportado com `gameVersion` 20 e build da run `v57-R3`.
 - **Diamantes:** 12, saldo 22.
 - **Relíquias:** banner, heart, talents, execution.
 - **Comparação com a run 1 da carreira v64** (mesmo deck, 20/11): também vitória de capítulo em 15 nós, também com boss por 4×3, e 14 diamantes.
+
+## Run 2 (05/12)
+- **Deck:** Balanced.
+- **Modo:** jogo base, sem desafios.
+- **Resultado:** **derrota** no mapa 2, camada 10.
+- **Luta que derrotou:** elite de ordem Blackfang Brutal, **2×3** (rounds: vitória, derrota, derrota, vitória, derrota).
+  - O inimigo estava em 1,195 de vida e dano: mapa 2 (1,16) × estágio 7 (0,92) × barreira de ordem (1,12). Foi o inimigo mais forte da run até ali, acima do boss do mapa 1.
+- **Nós:** 25, cerca de 34 minutos de jogo.
+- **Mapa 1:** rota Blackfang, nada perdido.
+  - Elites por 3×2, 3×2, 3×0 e 3×0.
+  - Boss Troll (Blackfang) vencido por **4×1**, com o inimigo em 1,25.
+- **Mapa 2, antes da derrota:** 6 lutas vencidas.
+  - Duas delas por 3×2: garrison (comum) e verdant16 (elite).
+- **Árvore:** 4 nós novos (vida 2, armadura 1, ataque 2, velocidade 1), 6 no total. XP: 36 ganho, 32 gasto e 4 perdido.
+- **Ouro:** 219 gastos, 9 no fim.
+- **Diamantes:** 24, saldo 52.
+- **Deck final:** 24 cartas, 2 recrutadas.
+- **Relíquias:** banner, scope, quickstart, plating, bell, luckycharm. A bolsa estava cheia (16/16).
