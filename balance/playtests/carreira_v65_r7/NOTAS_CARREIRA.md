@@ -36,3 +36,22 @@ Registro dos saves. Save exportado com `gameVersion` 20 e build da run `v57-R3`.
 - **Diamantes:** 24, saldo 52.
 - **Deck final:** 24 cartas, 2 recrutadas.
 - **Relíquias:** banner, scope, quickstart, plating, bell, luckycharm. A bolsa estava cheia (16/16).
+
+## Run 3 (05/12)
+- **Deck:** Blades.
+- **Modo:** jogo base, sem desafios.
+- **Resultado:** **derrota no boss do mapa 2**, Rainha Pirata (Ironbound), por **2×4**.
+  - O inimigo estava em 1,46 de vida e dano.
+  - Rounds: derrota, derrota, vitória, derrota, vitória, derrota.
+- **Nós:** 29, cerca de 22 minutos de jogo.
+- **Mapa 1:** rota de monstros (raids), nada perdido.
+  - Duas raids vencidas.
+  - Titã vencido no lugar do boss, com o inimigo em 1,40.
+- **Mapa 2:** 8 lutas vencidas antes do boss.
+  - Elite de ordem Blackfang Goblins por 3×1, com o inimigo em 1,195. Foi a mesma barreira que derrotou a run 2.
+  - Elites Sea16 e Fireline por 3×0.
+- **Árvore:** 4 nós novos (ouro 1, velocidade 2, ataque 3, armadura 2), 10 no total. XP: 40 ganho e 40 gasto.
+- **Ouro:** 234 gastos, 52 no fim.
+- **Diamantes:** 26, saldo 82.
+- **Deck final:** 25 cartas.
+- **Relíquias:** precision, dormant_sword, bell, chain, heart, luckycharm.
