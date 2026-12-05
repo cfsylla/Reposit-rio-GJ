@@ -55,3 +55,22 @@ Registro dos saves. Save exportado com `gameVersion` 20 e build da run `v57-R3`.
 - **Diamantes:** 26, saldo 82.
 - **Deck final:** 25 cartas.
 - **Relíquias:** precision, dormant_sword, bell, chain, heart, luckycharm.
+
+## Run 4 (05/12)
+- **Deck:** Outlaws.
+- **Modo:** jogo base, sem desafios.
+- **Resultado:** **vitória de capítulo no mapa 2**, que libera o mapa 3.
+  - Boss Meowri (Dawncrest) vencido por **4×1**, com o inimigo em 1,655.
+- **Nós:** 30, cerca de 25 minutos de jogo.
+- **Mapa 1:** rota Dawncrest, nada perdido.
+  - Elite de ordem Felines por 3×2.
+  - Boss vencido por 4×1, com o inimigo em 1,05.
+- **Mapa 2:** nada perdido.
+  - Elite de ordem Felines por 3×1, com o inimigo em 1,195.
+  - Várias lutas por 3×1.
+- **Árvore:** 3 nós novos (ouro 2, vida 4, ataque 5), 13 no total. XP: 48 ganho, 40 gasto e 8 perdido.
+- **Ouro:** 185 gastos, 120 no fim.
+- **Diamantes:** 28, saldo 112.
+- **Deck final:** 25 cartas.
+- **Relíquias:** precision, bell, scope, echo, compass.
+- **Observação:** em 6 lutas o 1º round começou com só 1 unidade (Outlaws começa com menos cartas em campo), inclusive no boss do mapa 2, onde o 1º round foi perdido.
