@@ -73,4 +73,4 @@ Registro dos saves. Save exportado com `gameVersion` 20 e build da run `v57-R3`.
 - **Diamantes:** 28, saldo 112.
 - **Deck final:** 25 cartas.
 - **Relíquias:** precision, bell, scope, echo, compass.
-- **Observação:** em 6 lutas o 1º round começou com só 1 unidade (Outlaws começa com menos cartas em campo), inclusive no boss do mapa 2, onde o 1º round foi perdido.
+- **Observação:** em 6 lutas o 1º round começou com só 1 unidade, inclusive no boss do mapa 2, onde o 1º round foi perdido.
