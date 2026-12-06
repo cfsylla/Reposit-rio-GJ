@@ -107,3 +107,29 @@ Registro dos saves. Save exportado com `gameVersion` 20 e build da run `v57-R3`.
 - **Não é problema, é parte do jogo.**
 - Decks de energia média mais alta, como Outlaws e Executioners, às vezes recebem na 1ª mão cartas de custo 3. Com a energia do 1º round, só dá para colocar uma unidade.
 - Não investigar.
+
+## Run 6 (06/12): primeira vitória da carreira
+- **Deck:** Corsair.
+- **Modo:** jogo base, sem desafios.
+- **Resultado:** **vitória** sobre o True Boss Ironbound.
+  - Forma do First Wayfarer, com o inimigo em 2,979.
+  - Placar registrado: 3×4, resultado vitória (formato do True Boss).
+- **Nós:** 45, cerca de 29 minutos de jogo.
+- **Rota:** Ironbound nos três mapas, nenhuma luta perdida.
+  - Mapa 1: boss Marshal vencido por 4×0.
+  - Mapa 2: boss Shogun vencido por 4×1, com o inimigo em 1,558.
+- **Elites:** muitas escolhidas, 17 de 26 lutas antes do True Boss.
+  - Elites de ordem:
+    - mapa 2, 1,195: vencida por 3×0;
+    - mapa 3, 1ª, 1,274: vencida por 3×0;
+    - mapa 3, 2ª, 1,393: vencida por 3×1. Foi a mesma que derrotou a run 5.
+  - Entradas do mapa 3 por 3×0.
+- **Árvore:** 6 nós novos, 22 no total. XP: 112 ganho e 112 gasto.
+- **Ouro:** 498 gastos, 1 no fim.
+- **Diamantes:** 51, saldo 210.
+- **Deck final:** 24 cartas.
+- **Relíquias:** hourglass, scope, dormant_sword, banner, ember.
+- **Cartas de boss, regra nova de 23/11 funcionando:**
+  - acesso à ordem Ironbound;
+  - os 3 bosses vencidos na run (Marshal, Shogun e Wayfarer) liberaram as 3 cartas de herói (`hero_ib_marshal`, `hero_ib_shogun`, `hero_ib_wayfarer`, marcadas `bossCardRule: 2`).
+- **Liberações:** decks Quake e Astral, e os marcos `true_ironbound`, `boss_ironbound_all`, `run_first_win` e `win_deck_corsair`.
