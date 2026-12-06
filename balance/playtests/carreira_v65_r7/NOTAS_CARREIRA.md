@@ -74,3 +74,31 @@ Registro dos saves. Save exportado com `gameVersion` 20 e build da run `v57-R3`.
 - **Deck final:** 25 cartas.
 - **Relíquias:** precision, bell, scope, echo, compass.
 - **Observação:** em 6 lutas o 1º round começou com só 1 unidade, inclusive no boss do mapa 2, onde o 1º round foi perdido.
+
+## Run 5 (05–06/12)
+- **Deck:** Executioners.
+- **Modo:** jogo base, sem desafios.
+- **Resultado:** **derrota no mapa 3**, camada 11.
+- **Luta que derrotou:** elite de ordem Dawncrest Sentinels, **0×3**, com o inimigo em 1,393.
+  - Em todos os rounds o jogador tinha 1 unidade a menos que o inimigo.
+  - No 1º round foi só 1 unidade contra 2.
+- **Nós:** 41. O relógio marca 6,5 h, mas houve pausa.
+- **Mapa 1:** rota Dawncrest, nada perdido.
+  - Boss High Elf vencido por 4×0.
+- **Mapa 2:** nada perdido.
+  - Elite de ordem por 3×0, com o inimigo em 1,195.
+  - Boss Forest Elf vencido por **4×3**, com o inimigo em 2,555, o maior fator da carreira até aqui.
+- **Mapa 3:**
+  - Entradas fáceis: armada e conclave por 3×0, com o inimigo em 1,23 e 1,26. O salto de entrada do mapa 3 visto em novembro não apareceu.
+  - 1ª elite de ordem (Felines) vencida por 3×1, com o inimigo em 1,274.
+  - Lutas comuns por 3×0.
+  - Derrota na 2ª elite de ordem.
+- **Árvore:** 3 nós novos, 16 no total. XP: 71 ganho, 56 gasto e 15 perdido.
+- **Ouro:** 517 gastos, 43 no fim.
+- **Diamantes:** 37, saldo 152.
+- **Deck final:** 25 cartas.
+- **Relíquias:** dormant_sword, luckycharm, banner, plating, precision, scope.
+- **Cartas de boss:** acesso, bosses vencidos e cartas liberadas continuam vazios, porque ainda não houve True Boss.
+- **Padrão da carreira:** as derrotas no meio dos mapas vêm das elites de ordem.
+  - Mapa 2: o inimigo vai a 1,195. Derrotou a run 2.
+  - Mapa 3: o inimigo vai a 1,393 na 2ª ordem. Derrotou a run 5.
