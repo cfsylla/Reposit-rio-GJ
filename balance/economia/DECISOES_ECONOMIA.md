@@ -22,5 +22,10 @@ Registro das decisões. A implementação é feita pelo ChatGPT, só com autoriz
   - Pelas carreiras simuladas, um custom deck forte (285 a 415 diamantes avulsos) fica ao alcance por volta das runs 17 a 20.
   - É logo depois da 1ª vitória (mediana na run 15), quando o endgame abre.
 
-## Em discussão
-- **Lendárias no booster, com chance muito baixa:** ver a distribuição proposta na conversa de 06/12.
+
+## Lendárias no booster (decidido em 06/12/2026)
+- **Onde:** só nos **5 boosters de facção**, com os heróis da facção.
+- **Chance:** **0,5% por carta**, tirados das comuns: 64,5 / 23 / 10 / 2 / 0,5. Dá cerca de 1 lendária a cada 50 boosters.
+- **Quem pode sair:** só os heróis cuja ordem o jogador já tem acesso (True Boss vencido). Não precisa ter vencido o boss do herói.
+- **Herói repetido:** fica na coleção. Mais tarde, uma tela de cosméticos troca cartas por Essência, com quantidade por raridade. Não há conversão automática.
+- **Pedido ao ChatGPT:** `PROMPT_CHATGPT_BOOSTER.md`.
