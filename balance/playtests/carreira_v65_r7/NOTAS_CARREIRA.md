@@ -102,3 +102,8 @@ Registro dos saves. Save exportado com `gameVersion` 20 e build da run `v57-R3`.
 - **Padrão da carreira:** as derrotas no meio dos mapas vêm das elites de ordem.
   - Mapa 2: o inimigo vai a 1,195. Derrotou a run 2.
   - Mapa 3: o inimigo vai a 1,393 na 2ª ordem. Derrotou a run 5.
+
+## Nota do Carlos (06/12): 1º round com 1 unidade
+- **Não é problema, é parte do jogo.**
+- Decks de energia média mais alta, como Outlaws e Executioners, às vezes recebem na 1ª mão cartas de custo 3. Com a energia do 1º round, só dá para colocar uma unidade.
+- Não investigar.
