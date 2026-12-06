@@ -133,3 +133,30 @@ Registro dos saves. Save exportado com `gameVersion` 20 e build da run `v57-R3`.
   - acesso à ordem Ironbound;
   - os 3 bosses vencidos na run (Marshal, Shogun e Wayfarer) liberaram as 3 cartas de herói (`hero_ib_marshal`, `hero_ib_shogun`, `hero_ib_wayfarer`, marcadas `bossCardRule: 2`).
 - **Liberações:** decks Quake e Astral, e os marcos `true_ironbound`, `boss_ironbound_all`, `run_first_win` e `win_deck_corsair`.
+
+## Run 7 (06/12): 1ª run do endgame, custom deck
+- **Deck:** custom Dawnward, montado só com boosters.
+  - 4 Lancer, 4 Warrior, 3 Cavalier, 3 Bastion, 3 Gladiator, 2 Swordsman, 1 Duelist.
+  - Relíquia Quick Start.
+- **Desafios:** nível 1 com **Mais Elites**. Sem vantagens.
+- **Resultado:** **derrota no mapa 3, camada 11**.
+  - Luta: 2ª elite de ordem Blackfang Shadows, **2×3**, com o inimigo em 1,61.
+  - Foi o mesmo ponto da derrota da run 5 (no jogo base, 1,393).
+- **Rodada 7 confirmada no jogo.** O fator `challenge:globalScale` bate com a especificação:
+  - lutas: 1,1055 / 1,1256 / 1,1557;
+  - bosses: 1,1331 / 1,1537.
+- **Nós:** 41.
+- **Rota:** Blackfang nos três mapas. Nenhuma luta perdida antes da derrota.
+  - Quase todas as lutas por 3×0.
+  - Elite de ordem do mapa 2 por 3×2, com o inimigo em 1,345.
+  - Boss do mapa 1 (Goblin King) por 4×0, com o inimigo em 2,28.
+  - Boss do mapa 2 (Troll) por 4×2, com o inimigo em 1,86.
+- **Elites:** 13 lutas de elite ou ordem em 26.
+- **Árvore:** 24 nós. XP: 83 ganho, 72 gasto e 11 perdido.
+- **Ouro:** 413 gastos, 82 no fim.
+- **Diamantes:** 45, saldo 53.
+- **Deck final:** 23 cartas.
+  - Lancer, Warrior e Cavalier todos em nível 2.
+  - Gladiator em nível 2.
+  - Musketeer recrutado.
+- **Relíquias:** quickstart, plating, precision, honor, recovery.
